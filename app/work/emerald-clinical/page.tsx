@@ -49,7 +49,7 @@ export default function EmeraldPage() {
       },
       { threshold: 0.5 }
     );
-    document.querySelectorAll('.em-stats, .em-exec').forEach((el) => statObserver.observe(el));
+    document.querySelectorAll('.em-stats').forEach((el) => statObserver.observe(el));
 
     return () => { observer.disconnect(); statObserver.disconnect(); };
   }, []);
@@ -171,6 +171,36 @@ export default function EmeraldPage() {
           .em-next-arrow { position:absolute; right:64px; top:50%; transform:translateY(-50%); font-family:'Archivo Black',sans-serif; font-size:80px; transition:transform 400ms cubic-bezier(0.16,1,0.3,1); }
           .em-next:hover .em-next-arrow { transform:translateY(-50%) translateX(16px); }
 
+
+          .em-title-main { margin-bottom:56px; }
+          .em-ft-head { display:grid; grid-template-columns:1fr 80px 1fr; font-family:var(--font-geist-mono,monospace); font-size:11px; text-transform:uppercase; letter-spacing:0.14em; margin-bottom:8px; color:rgba(240,242,233,0.4); }
+          .em-ft-head span:last-child { color:#d3fa53; grid-column:3; }
+          .em-fromto .em-stats { display:block; border:none; border-radius:0; margin-top:0; }
+          .em-ft-row { display:grid; grid-template-columns:1fr 80px 1fr; align-items:center; padding:40px 0; border-top:1px solid rgba(240,242,233,0.1); }
+          .em-ft-num { font-family:'Archivo Black',sans-serif; font-size:clamp(48px,8vw,128px); line-height:0.95; letter-spacing:-0.04em; }
+          .em-ft-from .em-ft-num { color:rgba(240,242,233,0.18); }
+          .em-ft-to .em-ft-num { color:#d3fa53; }
+          .em-ft-label { font-size:14px; margin-top:10px; color:rgba(240,242,233,0.5); max-width:260px; }
+          .em-ft-to .em-ft-label { color:rgba(240,242,233,0.85); }
+          .em-ft-arrow { font-family:'Archivo Black',sans-serif; font-size:40px; color:rgba(240,242,233,0.3); text-align:center; }
+          .em-pillars--light .em-pillar { border-color:rgba(10,10,10,0.12); padding:48px 32px; }
+          .em-pillars--light .em-pillar:hover { border-color:#0b8f5a; }
+          .em-pillars--light .em-pillar-num { color:rgba(10,10,10,0.12); }
+          .em-pillars--light .em-pillar-title { color:#0a0a0a; font-size:clamp(28px,3.4vw,48px); margin:0; }
+          .em-type { display:flex; align-items:center; gap:32px; margin-top:48px; }
+          .em-type-aa { font-family:'Archivo Black',sans-serif; font-size:clamp(80px,12vw,180px); line-height:0.9; letter-spacing:-0.04em; color:#0b8f5a; }
+          .em-type-name { font-family:'Archivo Black',sans-serif; font-size:32px; text-transform:uppercase; }
+          .em-type-meta { font-family:var(--font-geist-mono,monospace); font-size:11px; text-transform:uppercase; letter-spacing:0.1em; opacity:0.5; margin-top:6px; }
+          .em-bento { display:grid; grid-template-columns:2fr 1fr; grid-template-rows:auto auto; gap:16px; margin-top:48px; }
+          .em-bento-big { grid-row:span 2; }
+          .em-bento-big > div { height:100%; min-height:320px; aspect-ratio:auto !important; }
+          @media (max-width:900px) {
+            .em-ft-head { display:none; }
+            .em-ft-row { grid-template-columns:1fr; gap:8px; }
+            .em-ft-arrow { display:none; }
+            .em-bento { grid-template-columns:1fr; }
+            .em-bento-big { grid-row:auto; }
+          }
           @media (max-width:900px) {
             .em-hero { padding:100px 24px 48px; }
             .em-hero-content, .em-cols, .em-exec, .em-stats, .em-pillars, .em-swatches { grid-template-columns:1fr; gap:32px; }
@@ -189,22 +219,16 @@ export default function EmeraldPage() {
             <svg viewBox="0 0 14 14"><path d="M9 2L4 7L9 12" /></svg>
             Back
           </Link>
-          <div className="em-eyebrow em-reveal em-d1">Branding Case Study · 2025</div>
-          <div className="em-hero-content">
-            <h1 className="em-title-main em-reveal em-d2">
-              A brand that earns trust<br /><em>before a word is spoken.</em>
-            </h1>
-            <p className="em-subtitle em-reveal em-d3">
-              Emerald Clinical Trials needed a visual system for a new brand direction, built around clarity, trust and long-term scalability.
-            </p>
-          </div>
-          <div className="em-cover em-reveal em-d4">
-            <Placeholder dark ratio="16/5.5" label="Hero brand mockup.png" />
+          <div className="em-eyebrow em-reveal em-d1">Branding · 2025</div>
+          <h1 className="em-title-main em-reveal em-d2">
+            A brand that earns trust<br /><em>before a word is spoken.</em>
+          </h1>
+          <div className="em-cover em-reveal em-d3">
+            <Placeholder dark ratio="16/6" label="Hero brand mockup.png" />
           </div>
           <div className="em-meta-bar">
             {[
               { label: 'Client', value: 'Emerald Clinical' },
-              { label: 'Year', value: '2025' },
               { label: 'Role', value: 'Senior Designer' },
               { label: 'Scope', value: 'Branding' },
               { label: 'Industry', value: 'Healthcare' },
@@ -217,162 +241,86 @@ export default function EmeraldPage() {
           </div>
         </section>
 
-        {/* EXEC SUMMARY */}
-        <section className="em-exec" data-nav-theme="dark" data-cursor-theme="dark">
-          <div className="em-exec-col em-reveal">
-            <div className="em-exec-tag"><span className="em-exec-dot" style={{ background: '#ef4444' }} />Problem</div>
-            <p className="em-exec-text">An inconsistent, undifferentiated identity with low brand recall in a field where trust is everything.</p>
-            <div className="em-exec-kpis">
-              <div className="em-exec-kpi"><span className="em-kpi-num em-count">42%</span><span className="em-kpi-label">Couldn&apos;t recall the brand after 24h</span></div>
-            </div>
+        {/* FROM -> TO */}
+        <section className="em-section em-section--dark em-fromto" data-nav-theme="dark" data-cursor-theme="dark" style={{ paddingTop: 40 }}>
+          <div className="em-ft-head em-reveal">
+            <span>The problem</span><span>The result</span>
           </div>
-          <div className="em-exec-col em-reveal em-d1">
-            <div className="em-exec-tag"><span className="em-exec-dot" style={{ background: '#d3fa53' }} />Approach</div>
-            <p className="em-exec-text">Research first, then three pillars — Trust, Clarity, Human Approach — translated into a modular logo and a scalable system.</p>
-            <div className="em-exec-kpis">
-              <div className="em-exec-kpi"><span className="em-kpi-num">3</span><span className="em-kpi-label">Strategic pillars</span></div>
-            </div>
-          </div>
-          <div className="em-exec-col em-reveal em-d2">
-            <div className="em-exec-tag"><span className="em-exec-dot" style={{ background: '#d3fa53' }} />Result</div>
-            <p className="em-exec-text">A recognizable, consistent and human healthcare brand across every channel.</p>
-            <div className="em-exec-kpis">
-              <div className="em-exec-kpi"><span className="em-kpi-num em-count">+38%</span><span className="em-kpi-label">Brand recall</span></div>
-              <div className="em-exec-kpi"><span className="em-kpi-num em-count">+73%</span><span className="em-kpi-label">Consistency</span></div>
-            </div>
-          </div>
-        </section>
-
-        {/* BRIEF */}
-        <section className="em-section em-section--cream" data-nav-theme="light">
-          <div className="em-label em-reveal">The Brief</div>
-          <h2 className="em-sec-title em-reveal em-d1">Credible, recognizable,<br />consistent.</h2>
-          <div className="em-cols">
-            <div className="em-card em-card--goal em-reveal em-d1">
-              <div className="em-card-tag">Goals</div>
-              <ul className="em-list">
-                <li>Establish the company as a credible, recognizable healthcare brand</li>
-                <li>Build trust through consistent visuals</li>
-              </ul>
-            </div>
-            <div className="em-card em-card--problem em-reveal em-d2">
-              <div className="em-card-tag">Problem</div>
-              <p className="em-card-text">Inconsistent, undifferentiated identity with low brand recall.</p>
-            </div>
-          </div>
-        </section>
-
-        {/* 01 DISCOVERY */}
-        <section className="em-section em-section--white" data-nav-theme="light">
-          <div className="em-label em-reveal">01 — Discovery</div>
-          <h2 className="em-sec-title em-reveal em-d1">Speed over<br />exhaustive docs.</h2>
-          <p className="em-body em-reveal em-d2">A lean discovery phase to understand the market and the people the brand needed to win over.</p>
-          <div className="em-pills em-reveal em-d3">
-            {['Customer journey mapping', 'Market research', 'Personas', 'Prototype testing'].map((m) => (
-              <span className="em-pill" key={m}>{m}</span>
-            ))}
-          </div>
-          <div className="em-img-wrap em-img-wrap--narrow em-reveal em-d3">
-            <Placeholder ratio="16/7" label="Discovery.png" />
-          </div>
-        </section>
-
-        {/* 02 RESEARCH */}
-        <section className="em-section em-section--cream" data-nav-theme="light">
-          <div className="em-label em-reveal">02 — Research &amp; Insights</div>
-          <h2 className="em-sec-title em-reveal em-d1">What people<br />actually said.</h2>
-          <div className="em-stats em-reveal em-d2">
-            <div className="em-stat"><div className="em-stat-num em-count">42%</div><div className="em-stat-label">Couldn&apos;t recall the brand after 24 hours</div></div>
-            <div className="em-stat"><div className="em-stat-num em-count">65%</div><div className="em-stat-label">Saw visual inconsistency across assets</div></div>
-            <div className="em-stat"><div className="em-stat-num em-count">54%</div><div className="em-stat-label">Called the brand &quot;cold&quot; or &quot;too corporate&quot;</div></div>
-          </div>
-        </section>
-
-        {/* 03 STRATEGY */}
-        <section className="em-section em-section--dark" data-nav-theme="dark" data-cursor-theme="dark">
-          <div className="em-label em-reveal">03 — Strategy &amp; Direction</div>
-          <h2 className="em-sec-title em-reveal em-d1">Three pillars.</h2>
-          <div className="em-pillars">
+          <div className="em-stats">
             {[
-              { n: '01', t: 'Trust', d: 'Reliability and credibility in every touchpoint.' },
-              { n: '02', t: 'Clarity', d: 'Simple, legible communication for a complex field.' },
-              { n: '03', t: 'Human Approach', d: 'Warmth that counters the “cold” perception.' },
-            ].map((p, i) => (
-              <div className="em-pillar em-reveal" key={p.n} style={{ transitionDelay: `${i * 100}ms` }}>
-                <div className="em-pillar-num">{p.n}</div>
-                <div className="em-pillar-title">{p.t}</div>
-                <p className="em-pillar-text">{p.d}</p>
+              { from: '42%', fromL: "couldn't recall the brand after 24h", to: '+38%', toL: 'brand recall' },
+              { from: '65%', fromL: 'saw visual inconsistency', to: '+73%', toL: 'consistency across channels' },
+              { from: '54%', fromL: 'called it “cold” or “too corporate”', to: '+41%', toL: 'saw it as trustworthy & human' },
+            ].map((r, i) => (
+              <div className="em-ft-row em-reveal" key={r.to} style={{ transitionDelay: `${i * 120}ms` }}>
+                <div className="em-ft-from">
+                  <div className="em-ft-num">{r.from}</div>
+                  <div className="em-ft-label">{r.fromL}</div>
+                </div>
+                <div className="em-ft-arrow">→</div>
+                <div className="em-ft-to">
+                  <div className="em-ft-num em-count">{r.to}</div>
+                  <div className="em-ft-label">{r.toL}</div>
+                </div>
               </div>
             ))}
           </div>
         </section>
 
-        {/* 04 CONCEPT */}
+        {/* STRATEGY */}
         <section className="em-section em-section--cream" data-nav-theme="light">
-          <div className="em-label em-reveal">04 — Concept Development</div>
-          <h2 className="em-sec-title em-reveal em-d1">An E that is<br />also a cross.</h2>
-          <p className="em-body em-reveal em-d2">The logo is built on a modular grid that forms both an &quot;E&quot; for Emerald and a cross, the universal sign of healthcare.</p>
-          <div className="em-grid3 em-reveal em-d3">
-            <Placeholder ratio="1/1" label="Logo grid.png" />
-            <Placeholder ratio="1/1" label="Logo E.png" />
-            <Placeholder ratio="1/1" label="Logo cross.png" />
+          <div className="em-label em-reveal">Strategy</div>
+          <h2 className="em-sec-title em-reveal em-d1">Three pillars<br />drove every decision.</h2>
+          <div className="em-pillars em-pillars--light">
+            {[
+              { n: '01', t: 'Trust' },
+              { n: '02', t: 'Clarity' },
+              { n: '03', t: 'Human' },
+            ].map((p, i) => (
+              <div className="em-pillar em-reveal" key={p.n} style={{ transitionDelay: `${i * 100}ms` }}>
+                <div className="em-pillar-num">{p.n}</div>
+                <div className="em-pillar-title">{p.t}</div>
+              </div>
+            ))}
           </div>
         </section>
 
-        {/* 05 BRAND SYSTEM */}
+        {/* THE MARK */}
+        <section className="em-section em-section--dark" data-nav-theme="dark" data-cursor-theme="dark">
+          <div className="em-label em-reveal">The mark</div>
+          <h2 className="em-sec-title em-reveal em-d1">An <span style={{ color: '#d3fa53' }}>E</span> that is also a cross.</h2>
+          <div className="em-reveal em-d2">
+            <Placeholder dark ratio="16/7" label="Logo modular grid.png" />
+          </div>
+        </section>
+
+        {/* SYSTEM */}
         <section className="em-section em-section--white" data-nav-theme="light">
-          <div className="em-label em-reveal">05 — Brand System</div>
-          <h2 className="em-sec-title em-reveal em-d1">Color &amp; type.</h2>
-          <div className="em-swatches em-reveal em-d2">
+          <div className="em-label em-reveal">The system</div>
+          <div className="em-swatches em-reveal em-d1" style={{ marginTop: 0 }}>
             <div className="em-swatch" style={{ background: '#0b8f5a', color: '#fff' }}><strong>Emerald</strong>Primary</div>
             <div className="em-swatch" style={{ background: '#e8f1f5', color: '#0a0a0a' }}><strong>Cloud</strong>Support</div>
             <div className="em-swatch" style={{ background: '#0d1b2a', color: '#fff' }}><strong>Midnight</strong>Support</div>
           </div>
-          <p className="em-body em-reveal em-d3" style={{ marginTop: 40 }}>
-            Primary typeface: <strong>Sinter</strong> — a geometric, humanist sans in five weights.
-          </p>
-          <div className="em-img-wrap em-reveal em-d3">
-            <Placeholder ratio="16/6" label="Typography Sinter.png" />
+          <div className="em-type em-reveal em-d2">
+            <div className="em-type-aa">Aa</div>
+            <div>
+              <div className="em-type-name">Sinter</div>
+              <div className="em-type-meta">Geometric, humanist sans · 5 weights</div>
+            </div>
+          </div>
+          <div className="em-bento em-reveal em-d3">
+            <div className="em-bento-big"><Placeholder ratio="auto" label="Collateral & signage.png" /></div>
+            <Placeholder ratio="4/3" label="Digital & mobile.png" />
+            <Placeholder ratio="4/3" label="Business cards.png" />
           </div>
         </section>
 
-        {/* 06 APPLICATIONS */}
-        <section className="em-section em-section--dark" data-nav-theme="dark" data-cursor-theme="dark">
-          <div className="em-label em-reveal">06 — Applications</div>
-          <h2 className="em-sec-title em-reveal em-d1">One system,<br />every channel.</h2>
-          <div className="em-pills em-reveal em-d2">
-            {['Marketing collateral', 'Business cards', 'Signage', 'Digital interfaces', 'Mobile', 'Social media'].map((m) => (
-              <span className="em-pill" key={m} style={{ borderColor: 'rgba(240,242,233,0.15)', color: 'rgba(240,242,233,0.7)' }}>{m}</span>
-            ))}
-          </div>
-          <div className="em-grid3 em-reveal em-d3">
-            <Placeholder dark ratio="4/3" label="Collateral.png" />
-            <Placeholder dark ratio="4/3" label="Business cards.png" />
-            <Placeholder dark ratio="4/3" label="Signage.png" />
-            <Placeholder dark ratio="4/3" label="Digital.png" />
-            <Placeholder dark ratio="4/3" label="Mobile.png" />
-            <Placeholder dark ratio="4/3" label="Social.png" />
-          </div>
-        </section>
-
-        {/* 07 RESULTS */}
-        <section className="em-section em-section--cream" data-nav-theme="light">
-          <div className="em-label em-reveal">07 — Results</div>
-          <h2 className="em-sec-title em-reveal em-d1">Measurable<br />trust.</h2>
-          <div className="em-stats em-reveal em-d2">
-            <div className="em-stat"><div className="em-stat-num em-count">+38%</div><div className="em-stat-label">Brand recall at 24 hours</div></div>
-            <div className="em-stat"><div className="em-stat-num em-count">+73%</div><div className="em-stat-label">Brand consistency across channels</div></div>
-            <div className="em-stat"><div className="em-stat-num em-count">+41%</div><div className="em-stat-label">Shift toward &quot;trustworthy&quot; and &quot;human&quot;</div></div>
-          </div>
-        </section>
-
-        {/* 08 TAKEAWAYS */}
+        {/* TAKEAWAY */}
         <section className="em-section em-section--lime" data-nav-theme="lime">
-          <div className="em-label em-reveal">08 — Takeaways</div>
-          <div className="em-quote em-reveal em-d1">
+          <div className="em-quote em-reveal">
             Good branding makes people feel <em>safe, confident and understood.</em>
           </div>
-          <p className="em-body em-reveal em-d2" style={{ color: 'rgba(10,10,10,0.65)' }}>From the very first interaction.</p>
         </section>
 
         <Link href="/work/beam" className="em-next">
