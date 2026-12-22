@@ -27,6 +27,16 @@ export const projects: Project[] = [
     cover: '/projects/emerald.jpg',
   },
   {
+    slug: 'beam',
+    title: 'Beam',
+    client: 'Beam Strategy Group',
+    type: 'Branding · Identity',
+    year: '2026',
+    description:
+      'Identity for a strategy group led by senior operators in communications, reputation, public affairs and business transformation.',
+    cover: '/projects/beam.jpg',
+  },
+  {
     slug: 'humanly',
     title: 'Humanly',
     client: 'Internal HR SaaS',
@@ -45,16 +55,6 @@ export const projects: Project[] = [
     description:
       'Online open-source portfolio for crypto — designing clarity into a notoriously noisy data domain.',
     cover: '/projects/rotki.jpg',
-  },
-  {
-    slug: 'nonetop',
-    title: 'Nonetop',
-    client: 'Finance app',
-    type: 'UX · UI',
-    year: '2026',
-    description:
-      'A finance app focused on cutting cognitive overhead — money decisions made with confidence, not anxiety.',
-    cover: '/projects/nonetop.jpg',
   },
 ];
 
