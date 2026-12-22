@@ -1,0 +1,164 @@
+'use client';
+
+import Link from 'next/link';
+import { useEffect } from 'react';
+import { NavFloating } from '@/components/sections/nav-floating';
+import { Footer } from '@/components/sections/footer';
+
+/**
+ * Para poner un logo: añade `src: '/projects/logofolio/logo-01.png'` al tile.
+ * Sin `src` se muestra el placeholder.
+ */
+type Tile = {
+  n: string;
+  col: string; // grid-column
+  row: string; // grid-row
+  tone: 'lime' | 'dark' | 'cream' | 'white';
+  name?: string;
+  src?: string;
+};
+
+const TILES: Tile[] = [
+  { n: '01', col: '1 / span 2', row: '1 / span 2', tone: 'lime' },
+  { n: '02', col: '3', row: '1', tone: 'dark' },
+  { n: '03', col: '4', row: '1 / span 2', tone: 'white' },
+  { n: '04', col: '3', row: '2', tone: 'cream' },
+  { n: '05', col: '1', row: '3', tone: 'dark' },
+  { n: '06', col: '2 / span 2', row: '3 / span 2', tone: 'white' },
+  { n: '07', col: '4', row: '3', tone: 'lime' },
+  { n: '08', col: '1', row: '4', tone: 'cream' },
+  { n: '09', col: '4', row: '4', tone: 'dark' },
+];
+
+export default function LogofolioPage() {
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('lg-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+    );
+    document.querySelectorAll('.lg-reveal').forEach((el) => observer.observe(el));
+    setTimeout(() => {
+      document.querySelectorAll('.lg-hero .lg-reveal').forEach((el) => el.classList.add('lg-visible'));
+    }, 100);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <>
+      <NavFloating />
+      <main>
+        <style>{`
+          .lg-reveal { opacity:0; transform:translateY(28px); transition:opacity 700ms cubic-bezier(0.16,1,0.3,1),transform 700ms cubic-bezier(0.16,1,0.3,1); }
+          .lg-reveal.lg-visible { opacity:1; transform:translateY(0); }
+          .lg-d1{transition-delay:100ms} .lg-d2{transition-delay:200ms} .lg-d3{transition-delay:300ms}
+
+          .lg-hero { background:#0a0a0a; color:#f0f2e9; padding:120px 64px 72px; }
+          .lg-back { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-geist-mono,monospace); font-size:10px; text-transform:uppercase; letter-spacing:0.14em; text-decoration:none; color:rgba(240,242,233,0.45); margin-bottom:48px; transition:color 250ms ease; }
+          .lg-back:hover { color:#d3fa53; }
+          .lg-back svg { width:12px; height:12px; stroke:currentColor; fill:none; stroke-width:2; transition:transform 250ms ease; }
+          .lg-back:hover svg { transform:translateX(-3px); }
+          .lg-eyebrow { font-family:var(--font-geist-mono,monospace); font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:rgba(240,242,233,0.4); display:flex; align-items:center; gap:10px; margin-bottom:32px; }
+          .lg-eyebrow::before { content:''; width:6px; height:6px; background:#d3fa53; border-radius:50%; display:inline-block; }
+          .lg-title { font-family:'Archivo Black',sans-serif; font-size:clamp(56px,10vw,160px); line-height:0.9; letter-spacing:-0.03em; text-transform:uppercase; }
+          .lg-title em { font-style:normal; color:#d3fa53; }
+          .lg-meta { display:flex; flex-wrap:wrap; border-top:1px solid rgba(240,242,233,0.1); margin-top:56px; }
+          .lg-meta-item { flex:1; min-width:140px; padding:24px 0; }
+          .lg-meta-label { font-family:var(--font-geist-mono,monospace); font-size:10px; text-transform:uppercase; letter-spacing:0.14em; color:rgba(240,242,233,0.35); margin-bottom:8px; }
+          .lg-meta-value { font-size:14px; font-weight:500; }
+
+          .lg-section { background:#f0f2e9; color:#0a0a0a; padding:96px 64px 120px; }
+          .lg-bento { display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:clamp(160px,18vw,260px); gap:16px; }
+          .lg-tile { position:relative; border-radius:8px; overflow:hidden; display:flex; align-items:center; justify-content:center; padding:32px; transition:transform 500ms cubic-bezier(0.16,1,0.3,1); }
+          .lg-tile:hover { transform:scale(0.985); }
+          .lg-tile--lime  { background:#d3fa53; color:rgba(10,10,10,0.35); }
+          .lg-tile--dark  { background:#0a0a0a; color:rgba(240,242,233,0.3); }
+          .lg-tile--cream { background:#e4e7da; color:rgba(10,10,10,0.3); }
+          .lg-tile--white { background:#fff; color:rgba(10,10,10,0.25); }
+          .lg-tile img { max-width:70%; max-height:70%; object-fit:contain; transition:transform 600ms cubic-bezier(0.16,1,0.3,1); }
+          .lg-tile:hover img { transform:scale(1.06); }
+          .lg-ph { display:flex; flex-direction:column; align-items:center; gap:10px; font-family:var(--font-geist-mono,monospace); font-size:10px; text-transform:uppercase; letter-spacing:0.14em; }
+          .lg-ph svg { width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:1.2; }
+          .lg-num { position:absolute; top:16px; left:20px; font-family:var(--font-geist-mono,monospace); font-size:10px; letter-spacing:0.14em; opacity:0.7; }
+
+          .lg-next { display:block; padding:80px 64px; background:#d3fa53; text-decoration:none; color:#0a0a0a; position:relative; overflow:hidden; transition:background 300ms ease; }
+          .lg-next:hover { background:#c5f040; }
+          .lg-next-label { font-family:var(--font-geist-mono,monospace); font-size:11px; text-transform:uppercase; letter-spacing:0.14em; opacity:0.5; margin-bottom:16px; }
+          .lg-next-title { font-family:'Archivo Black',sans-serif; font-size:clamp(36px,5vw,72px); text-transform:uppercase; letter-spacing:-0.02em; line-height:0.95; }
+          .lg-next-arrow { position:absolute; right:64px; top:50%; transform:translateY(-50%); font-family:'Archivo Black',sans-serif; font-size:80px; transition:transform 400ms cubic-bezier(0.16,1,0.3,1); }
+          .lg-next:hover .lg-next-arrow { transform:translateY(-50%) translateX(16px); }
+
+          @media (max-width:900px) {
+            .lg-hero { padding:100px 24px 48px; }
+            .lg-section { padding:64px 24px 80px; }
+            .lg-bento { grid-template-columns:repeat(2,1fr); grid-auto-rows:180px; }
+            .lg-tile { grid-column:auto !important; grid-row:auto !important; }
+            .lg-tile:nth-child(1), .lg-tile:nth-child(6) { grid-column:1 / span 2 !important; }
+            .lg-next { padding:56px 24px; }
+            .lg-next-arrow { display:none; }
+          }
+        `}</style>
+
+        <section className="lg-hero" data-nav-theme="dark" data-cursor-theme="dark">
+          <Link href="/" className="lg-back lg-reveal">
+            <svg viewBox="0 0 14 14"><path d="M9 2L4 7L9 12" /></svg>
+            Back
+          </Link>
+          <div className="lg-eyebrow lg-reveal lg-d1">Branding · Identity · 2026</div>
+          <h1 className="lg-title lg-reveal lg-d2">
+            Logo<em>folio</em>
+          </h1>
+          <div className="lg-meta lg-reveal lg-d3">
+            {[
+              { label: 'Year', value: '2026' },
+              { label: 'Scope', value: 'Branding · Identity' },
+              { label: 'Marks', value: '9 logos' },
+            ].map((m) => (
+              <div className="lg-meta-item" key={m.label}>
+                <div className="lg-meta-label">{m.label}</div>
+                <div className="lg-meta-value">{m.value}</div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="lg-section" data-nav-theme="light">
+          <div className="lg-bento">
+            {TILES.map((t, i) => (
+              <div
+                key={t.n}
+                className={`lg-tile lg-tile--${t.tone} lg-reveal`}
+                style={{ gridColumn: t.col, gridRow: t.row, transitionDelay: `${(i % 4) * 80}ms` }}
+              >
+                <span className="lg-num">{t.n}</span>
+                {t.src ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={t.src} alt={t.name || `Logo ${t.n}`} />
+                ) : (
+                  <div className="lg-ph">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="M21 15l-5-5L5 21" /></svg>
+                    Logo {t.n}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <Link href="/work/humanly" className="lg-next">
+          <div className="lg-next-label">Next project</div>
+          <div className="lg-next-title">Humanly</div>
+          <div className="lg-next-arrow">→</div>
+        </Link>
+      </main>
+
+      <Footer />
+    </>
+  );
+}
