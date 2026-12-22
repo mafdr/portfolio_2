@@ -37,6 +37,16 @@ export const projects: Project[] = [
     cover: '/projects/beam.jpg',
   },
   {
+    slug: 'logofolio',
+    title: 'Logofolio',
+    client: 'Logofolio',
+    type: 'Branding · Identity',
+    year: '2026',
+    description:
+      'A curated collection of logo and identity work across industries.',
+    cover: '/projects/logofolio.jpg',
+  },
+  {
     slug: 'humanly',
     title: 'Humanly',
     client: 'Internal HR SaaS',
