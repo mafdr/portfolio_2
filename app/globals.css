@@ -501,7 +501,7 @@ html.cursor-on-dark .cursor-circle.is-hover {
 }
 .nav-float--lime .nav-float__indicator { background: rgba(0,0,0,0.85); }
 .nav-float--lime .nav-float__menu a { opacity: 0.6; color: var(--color-neutral-950); }
-.nav-float--lime .nav-float__menu a:hover { opacity: 1; color: var(--color-neutral-950); }
+.nav-float--lime .nav-float__menu a:hover { opacity: 1; color: #fff; }
 
 /* ── TEMA LIGHT (work, marquee) ── */
 .nav-float--light { color: var(--color-neutral-950); }
@@ -511,7 +511,7 @@ html.cursor-on-dark .cursor-circle.is-hover {
 }
 .nav-float--light .nav-float__indicator { background: var(--color-neutral-950); }
 .nav-float--light .nav-float__menu a { opacity: 0.6; color: var(--color-neutral-950); }
-.nav-float--light .nav-float__menu a:hover { opacity: 1; color: var(--color-neutral-950); }
+.nav-float--light .nav-float__menu a:hover { opacity: 1; color: #fff; }
 
 /* ── TEMA DARK (contact, páginas de proyecto) ── */
 .nav-float--dark { color: var(--bg); }
