@@ -34,7 +34,7 @@ export const projects: Project[] = [
     year: '2026',
     description:
       'Identity for a strategy group led by senior operators in communications, reputation, public affairs and business transformation.',
-    cover: '/projects/beam.jpg',
+    cover: '/projects/beam.jpeg',
   },
   {
     slug: 'logofolio',
@@ -44,7 +44,7 @@ export const projects: Project[] = [
     year: '2026',
     description:
       'A curated collection of logo and identity work across industries.',
-    cover: '/projects/logofolio.jpg',
+    cover: '/projects/logofolio.jpeg',
   },
   {
     slug: 'humanly',
