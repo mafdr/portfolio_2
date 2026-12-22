@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import { usePathname } from 'next/navigation';
 
 /**
  * Custom Cursor
@@ -18,6 +19,8 @@ export function CustomCursor() {
   const arrowRef = useRef<SVGSVGElement>(null);
   const circleRef = useRef<HTMLDivElement>(null);
   const labelRef = useRef<HTMLSpanElement>(null);
+  const mouseRef = useRef({ x: -1, y: -1 });
+  const pathname = usePathname();
 
   useEffect(() => {
     const isTouch = window.matchMedia('(hover: none)').matches;
@@ -39,6 +42,8 @@ export function CustomCursor() {
     function onMouseMove(e: MouseEvent) {
       mouse.x = e.clientX;
       mouse.y = e.clientY;
+      mouseRef.current.x = e.clientX;
+      mouseRef.current.y = e.clientY;
       if (!cursorVisible) {
         circle!.classList.remove('is-hidden');
         arrow!.classList.remove('is-hidden');
@@ -117,6 +122,33 @@ export function CustomCursor() {
       document.documentElement.classList.remove('cursor-state-hover', 'cursor-state-link', 'cursor-state-view');
     };
   }, []);
+
+  // Al cambiar de página, el mouse no dispara pointerout en la card anterior,
+  // así que el estado (hide/view/dark) se quedaba pegado. Lo reiniciamos y
+  // lo recalculamos con lo que haya bajo el mouse en la página nueva.
+  useEffect(() => {
+    const circle = circleRef.current;
+    const root = document.documentElement;
+    if (!circle) return;
+    circle.classList.remove('is-hover', 'is-link', 'is-view', 'is-hide');
+    root.classList.remove(
+      'cursor-state-hover', 'cursor-state-link', 'cursor-state-view', 'cursor-state-hide', 'cursor-on-dark'
+    );
+    const t = window.setTimeout(() => {
+      const { x, y } = mouseRef.current;
+      if (x < 0) return;
+      const el = document.elementFromPoint(x, y) as HTMLElement | null;
+      if (!el) return;
+      if (el.closest('[data-cursor-theme="dark"]')) root.classList.add('cursor-on-dark');
+      const target = el.closest('[data-cursor]');
+      const state = target?.getAttribute('data-cursor');
+      if (state) {
+        circle.classList.add(`is-${state}`);
+        root.classList.add(`cursor-state-${state}`);
+      }
+    }, 120);
+    return () => window.clearTimeout(t);
+  }, [pathname]);
 
   return (
     <>
