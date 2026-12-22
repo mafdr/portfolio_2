@@ -1,35 +1,25 @@
 'use client';
 
-import { useLayoutEffect } from 'react';
+import { useEffect } from 'react';
 
 /**
- * template.tsx se vuelve a montar en CADA navegación dentro de /work/*,
- * a diferencia de layout.tsx. Lo usamos para forzar scroll arriba al entrar
- * a un proyecto (Lenis / el scroll de la home se quedaban a mitad de página).
+ * Se vuelve a montar en cada navegación dentro de /work/*.
+ * Fuerza el scroll arriba al entrar a un proyecto.
+ * Todo va en try/catch: si algo falla, simplemente no hace nada.
  */
 export default function WorkTemplate({ children }: { children: React.ReactNode }) {
-  useLayoutEffect(() => {
-    const prev = history.scrollRestoration;
-    history.scrollRestoration = 'manual';
-
+  useEffect(() => {
     const toTop = () => {
-      // Si Lenis expone su instancia, la usamos; si no, scroll nativo.
-      const lenis = (window as unknown as { lenis?: { scrollTo: (n: number, o?: object) => void } }).lenis;
-      if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
-      window.scrollTo(0, 0);
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
+      try {
+        window.scrollTo(0, 0);
+      } catch {}
     };
-
     toTop();
-    // Repetimos por si Lenis o el layout se reajustan tras el montaje.
     const raf = requestAnimationFrame(toTop);
-    const t = window.setTimeout(toTop, 60);
-
+    const t = window.setTimeout(toTop, 80);
     return () => {
       cancelAnimationFrame(raf);
       window.clearTimeout(t);
-      history.scrollRestoration = prev;
     };
   }, []);
 
