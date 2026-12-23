@@ -363,6 +363,22 @@ export default function BeamPage() {
             .bm-back { top:84px; left:16px; }
             .bm-hero { padding-top:150px; }
           }
+
+          /* ===== BACK: efecto vidrio (igual que el menú) ===== */
+          .bm-back {
+            background:rgba(240,242,233,0.1);
+            border-color:rgba(255,255,255,0.55);
+            -webkit-backdrop-filter:blur(16px) saturate(1.6);
+            backdrop-filter:blur(16px) saturate(1.6);
+            box-shadow:inset 0 1px 0 rgba(255,255,255,0.35), 0 10px 30px -12px rgba(0,0,0,0.35);
+          }
+          .bm-back.bm-back--light {
+            background:rgba(0,0,0,0.07);
+            border-color:rgba(10,10,10,0.35);
+            box-shadow:inset 0 1px 0 rgba(255,255,255,0.45), 0 10px 30px -12px rgba(0,0,0,0.3);
+          }
+          .bm-back:hover { background:#d3fa53; border-color:#d3fa53; }
+          .bm-back.bm-back--light:hover { background:#0a0a0a; border-color:#0a0a0a; }
         `}</style>
 
         {/* HERO */}
