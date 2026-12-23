@@ -74,8 +74,8 @@ export function CustomCursor() {
     // Delegación: detectar [data-cursor] en todo el documento
     function onPointerOver(e: PointerEvent) {
       // Detección de tema oscuro: si el elemento (o un ancestro) marca fondo oscuro
-      const darkZone = (e.target as HTMLElement).closest('[data-cursor-theme="dark"]');
-      if (darkZone) {
+      const zone = (e.target as HTMLElement).closest('[data-cursor-theme]');
+      if (zone?.getAttribute('data-cursor-theme') === 'dark') {
         document.documentElement.classList.add('cursor-on-dark');
       } else {
         document.documentElement.classList.remove('cursor-on-dark');
@@ -139,7 +139,7 @@ export function CustomCursor() {
       if (x < 0) return;
       const el = document.elementFromPoint(x, y) as HTMLElement | null;
       if (!el) return;
-      if (el.closest('[data-cursor-theme="dark"]')) root.classList.add('cursor-on-dark');
+      if (el.closest('[data-cursor-theme]')?.getAttribute('data-cursor-theme') === 'dark') root.classList.add('cursor-on-dark');
       const target = el.closest('[data-cursor]');
       const state = target?.getAttribute('data-cursor');
       if (state) {
