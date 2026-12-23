@@ -294,9 +294,9 @@ export default function BeamPage() {
           .bm-cover--img { aspect-ratio:16/6; border-radius:6px; }
           .bm-cover--img .bm-img { height:100%; object-fit:cover; border-radius:0; }
           .bm-body.bm-center { margin-left:auto; margin-right:auto; }
-          .bm-bigquote { max-width:1100px; margin:0 auto; text-align:center; display:flex; flex-direction:column; gap:14px; align-items:center; }
+          .bm-bigquote { max-width:1300px; margin:0 auto; text-align:center; display:flex; flex-direction:column; gap:14px; align-items:center; }
           .bm-bigquote-light { font-family:var(--font-geist,'Geist',sans-serif); font-weight:300; font-size:clamp(22px,2.8vw,40px); line-height:1.2; color:rgba(240,242,233,0.75); max-width:820px; }
-          .bm-bigquote em { font-style:normal; font-family:'Archivo Black',sans-serif; text-transform:uppercase; font-size:clamp(36px,6.4vw,100px); line-height:0.98; letter-spacing:-0.03em; color:#d3fa53; }
+          .bm-bigquote em { font-style:normal; font-family:'Archivo Black',sans-serif; text-transform:uppercase; font-size:clamp(26px,5.4vw,84px); line-height:1; letter-spacing:-0.03em; color:#d3fa53; white-space:nowrap; }
           .bm-pillars--light .bm-pillar { gap:14px; padding:48px 28px; }
           .bm-pillar-values { font-family:var(--font-geist-mono,monospace); font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:#5a7a00; }
           .bm-pillar-desc { font-size:14px; line-height:1.5; color:rgba(10,10,10,0.55); max-width:240px; }
@@ -358,7 +358,7 @@ export default function BeamPage() {
           <div className="bm-label bm-center bm-reveal">Vision</div>
           <div className="bm-bigquote bm-reveal bm-d1">
             <span className="bm-bigquote-light">To be the trusted strategic partner for leaders navigating</span>
-            <em>the moments that matter most.</em>
+            <em>the moments that<br />matter most.</em>
           </div>
           <p className="bm-body bm-center bm-reveal bm-d2" style={{ margin: '56px auto 0' }}>
             Beam guides businesses through complex market, policy and cultural moments — illuminating opportunities, fortifying stakeholder trust and accelerating momentum.
