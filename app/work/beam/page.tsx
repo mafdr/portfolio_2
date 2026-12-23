@@ -324,6 +324,19 @@ export default function BeamPage() {
             .bm-bento-a { grid-column:1 / span 2; grid-row:auto; }
             .bm-bento-b, .bm-bento-c, .bm-bento-d, .bm-bento-e, .bm-bento-f { grid-column:auto; grid-row:auto; }
           }
+
+          /* ===== Hover de imágenes ===== */
+          .bm-frame { overflow:hidden; border-radius:6px; position:relative; }
+          .bm-frame .bm-img, .bm-cover--img .bm-img { transition:transform 1000ms cubic-bezier(0.16,1,0.3,1), filter 600ms ease; will-change:transform; }
+          .bm-frame:hover .bm-img { transform:scale(1.06); }
+          .bm-duo--wide .bm-frame:hover .bm-img { transform:scale(1.03); }
+          .bm-cover--img:hover .bm-img { transform:scale(1.035); }
+          .bm-bento .bm-frame { height:100%; }
+          .bm-bento:hover .bm-frame:not(:hover) .bm-img { filter:brightness(0.5) saturate(0.7); }
+          @media (prefers-reduced-motion: reduce) {
+            .bm-frame .bm-img, .bm-cover--img .bm-img { transition:none; }
+            .bm-frame:hover .bm-img, .bm-cover--img:hover .bm-img { transform:none; }
+          }
         `}</style>
 
         {/* HERO */}
@@ -390,8 +403,8 @@ export default function BeamPage() {
           <div className="bm-label bm-center bm-reveal">The mark</div>
           <h2 className="bm-sec-title bm-sec-title--xl bm-center bm-reveal bm-d1">A <span style={{ color: '#d3fa53' }}>B</span> cut by<br />a beam of light.</h2>
           <div className="bm-duo bm-duo--wide bm-reveal bm-d2">
-            <img src="/projects/beam/logo.jpg" alt="Beam logo, positive" className="bm-img" />
-            <img src="/projects/beam/logo-negative.jpg" alt="Beam logo, negative" className="bm-img" />
+            <div className="bm-frame"><img src="/projects/beam/logo.jpg" alt="Beam logo, positive" className="bm-img" /></div>
+            <div className="bm-frame"><img src="/projects/beam/logo-negative.jpg" alt="Beam logo, negative" className="bm-img" /></div>
           </div>
           <p className="bm-body bm-center bm-reveal bm-d3" style={{ margin: '48px auto 0' }}>
             Strength and structure in the letterform. Clarity and movement in the cut.
@@ -425,7 +438,7 @@ export default function BeamPage() {
             </div>
           </div>
           <div className="bm-img-wrap bm-reveal bm-d3">
-            <img src="/projects/beam/stationery.jpg" alt="Beam stationery and digital applications" className="bm-img" />
+            <div className="bm-frame"><img src="/projects/beam/stationery.jpg" alt="Beam stationery and digital applications" className="bm-img" /></div>
           </div>
         </section>
 
@@ -434,7 +447,7 @@ export default function BeamPage() {
           <div className="bm-label bm-center bm-reveal">Imagery</div>
           <h2 className="bm-sec-title bm-sec-title--xl bm-sec-title--md bm-center bm-reveal bm-d1">Human. Thoughtful.<br />Natural. Purposeful.</h2>
           <div className="bm-img-wrap bm-img-wrap--mid bm-reveal bm-d2" style={{ marginTop: 0 }}>
-            <img src="/projects/beam/imagery.jpg" alt="Beam imagery style" className="bm-img" />
+            <div className="bm-frame"><img src="/projects/beam/imagery.jpg" alt="Beam imagery style" className="bm-img" /></div>
           </div>
           <p className="bm-body bm-center bm-reveal bm-d3" style={{ margin: '48px auto 0' }}>
             Authentic rather than staged. Sophisticated rather than corporate. Intentional rather than decorative.
@@ -446,12 +459,12 @@ export default function BeamPage() {
           <div className="bm-label bm-center bm-reveal">Applications</div>
           <h2 className="bm-sec-title bm-sec-title--xl bm-center bm-reveal bm-d1">One identity,<br />everywhere.</h2>
           <div className="bm-bento bm-reveal bm-d2">
-            <img src="/projects/beam/app-1.jpg" alt="Beam banner" className="bm-img bm-bento-a" />
-            <img src="/projects/beam/app-2.jpg" alt="Beam relief mark" className="bm-img bm-bento-b" />
-            <img src="/projects/beam/app-3.jpg" alt="Beam signage" className="bm-img bm-bento-c" />
-            <img src="/projects/beam/app-4.jpg" alt="Beam mobile" className="bm-img bm-bento-d" />
-            <img src="/projects/beam/app-5.jpg" alt="Beam laptop" className="bm-img bm-bento-e" />
-            <img src="/projects/beam/app-6.jpg" alt="Beam tumbler" className="bm-img bm-bento-f" />
+            <div className="bm-frame bm-bento-a"><img src="/projects/beam/app-1.jpg" alt="Beam banner" className="bm-img" /></div>
+            <div className="bm-frame bm-bento-b"><img src="/projects/beam/app-2.jpg" alt="Beam relief mark" className="bm-img" /></div>
+            <div className="bm-frame bm-bento-c"><img src="/projects/beam/app-3.jpg" alt="Beam signage" className="bm-img" /></div>
+            <div className="bm-frame bm-bento-d"><img src="/projects/beam/app-4.jpg" alt="Beam mobile" className="bm-img" /></div>
+            <div className="bm-frame bm-bento-e"><img src="/projects/beam/app-5.jpg" alt="Beam laptop" className="bm-img" /></div>
+            <div className="bm-frame bm-bento-f"><img src="/projects/beam/app-6.jpg" alt="Beam tumbler" className="bm-img" /></div>
           </div>
         </section>
 
