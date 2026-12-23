@@ -179,18 +179,6 @@ export default function LogofolioPage() {
           <div className="lg-banner lg-reveal lg-d1">
             <img src="/projects/logofolio/intro.jpg" alt="Logofolio Vol.1 — Manuel Reis, 2026" />
           </div>
-          <div className="lg-meta lg-reveal lg-d3">
-            {[
-              { label: 'Year', value: '2026' },
-              { label: 'Scope', value: 'Branding · Identity' },
-              { label: 'Marks', value: '8 logos' },
-            ].map((m) => (
-              <div className="lg-meta-item" key={m.label}>
-                <div className="lg-meta-label">{m.label}</div>
-                <div className="lg-meta-value">{m.value}</div>
-              </div>
-            ))}
-          </div>
         </section>
 
         <section className="lg-section" data-nav-theme="dark" data-cursor-theme="dark">
@@ -199,6 +187,7 @@ export default function LogofolioPage() {
               <div
                 key={t.name}
                 className="lg-tile lg-reveal"
+                data-cursor-theme="light"
                 style={{ gridColumn: t.col, gridRow: t.row, transitionDelay: `${(i % 4) * 80}ms` }}
               >
                 <img src={t.src} alt={`${t.name} logo`} />
