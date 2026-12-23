@@ -98,8 +98,8 @@ export default function RotkiPage() {
           /* HERO */
           .rk-hero {
             min-height: 100vh;
-            background: #0a0a0a;
-            color: #f0f2e9;
+            background: #1a2438;
+            color: #e9d9ca;
             display: grid;
             grid-template-rows: auto auto 1fr auto auto;
             padding: 120px 64px 64px;
@@ -114,12 +114,12 @@ export default function RotkiPage() {
             text-transform: uppercase;
             letter-spacing: 0.14em;
             text-decoration: none;
-            color: rgba(240,242,233,0.45);
+            color: rgba(233,217,202,0.45);
             margin-bottom: 48px;
             transition: color 250ms ease;
             align-self: flex-start;
           }
-          .rk-back:hover { color: #d3fa53; }
+          .rk-back:hover { color: #7fa2ff; }
           .rk-back svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; transition: transform 250ms ease; }
           .rk-back:hover svg { transform: translateX(-3px); }
 
@@ -127,12 +127,12 @@ export default function RotkiPage() {
           .rk-exec-summary {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
-            border-bottom: 1px solid rgba(240,242,233,0.08);
-            background: #0a0a0a;
+            border-bottom: 1px solid rgba(233,217,202,0.08);
+            background: #1a2438;
           }
           .rk-exec-col {
             padding: 56px 48px;
-            border-right: 1px solid rgba(240,242,233,0.08);
+            border-right: 1px solid rgba(233,217,202,0.08);
           }
           .rk-exec-col:last-child { border-right: none; }
           .rk-exec-tag {
@@ -144,13 +144,13 @@ export default function RotkiPage() {
             align-items: center;
             gap: 8px;
             margin-bottom: 20px;
-            color: rgba(240,242,233,0.4);
+            color: rgba(233,217,202,0.4);
           }
           .rk-exec-dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; }
           .rk-exec-text {
             font-size: 15px;
             line-height: 1.6;
-            color: rgba(240,242,233,0.7);
+            color: rgba(233,217,202,0.7);
             margin-bottom: 24px;
           }
           .rk-exec-kpis { display: flex; gap: 20px; flex-wrap: wrap; }
@@ -158,7 +158,7 @@ export default function RotkiPage() {
           .rk-exec-kpi-num {
             font-family: 'Archivo Black', sans-serif;
             font-size: 28px;
-            color: #d3fa53;
+            color: #7fa2ff;
             letter-spacing: -0.02em;
           }
           .rk-exec-kpi-label {
@@ -166,7 +166,7 @@ export default function RotkiPage() {
             font-size: 9px;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: rgba(240,242,233,0.4);
+            color: rgba(233,217,202,0.4);
             max-width: 90px;
             line-height: 1.3;
           }
@@ -175,25 +175,25 @@ export default function RotkiPage() {
           .rk-iteration {
             margin: 64px 0;
             border-radius: 8px;
-            border: 1px solid rgba(240,242,233,0.1);
+            border: 1px solid rgba(233,217,202,0.1);
             overflow: hidden;
-            background: #0a0a0a;
+            background: #1a2438;
           }
           .rk-iteration-header {
             padding: 28px 40px;
-            background: rgba(240,242,233,0.03);
-            border-bottom: 1px solid rgba(240,242,233,0.08);
+            background: rgba(233,217,202,0.03);
+            border-bottom: 1px solid rgba(233,217,202,0.08);
             display: flex;
             align-items: center;
             gap: 12px;
           }
-          .rk-iteration-header svg { width: 18px; height: 18px; stroke: #d3fa53; fill: none; stroke-width: 2; flex-shrink: 0; }
+          .rk-iteration-header svg { width: 18px; height: 18px; stroke: #7fa2ff; fill: none; stroke-width: 2; flex-shrink: 0; }
           .rk-iteration-header-text {
             font-family: var(--font-geist-mono, 'Geist Mono', monospace);
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.12em;
-            color: rgba(240,242,233,0.6);
+            color: rgba(233,217,202,0.6);
           }
           .rk-iteration-body {
             display: grid;
@@ -209,11 +209,11 @@ export default function RotkiPage() {
             margin-bottom: 14px;
           }
           .rk-iteration-step--before .rk-iteration-step-label { color: rgba(239,68,68,0.7); }
-          .rk-iteration-step--after .rk-iteration-step-label { color: #d3fa53; }
-          .rk-iteration-step-text { font-size: 14px; line-height: 1.6; color: rgba(240,242,233,0.8); }
+          .rk-iteration-step--after .rk-iteration-step-label { color: #7fa2ff; }
+          .rk-iteration-step-text { font-size: 14px; line-height: 1.6; color: rgba(233,217,202,0.8); }
           .rk-iteration-arrow {
             padding: 0 8px;
-            color: rgba(240,242,233,0.25);
+            color: rgba(233,217,202,0.25);
             font-size: 22px;
             display: flex;
             align-items: center;
@@ -225,7 +225,7 @@ export default function RotkiPage() {
             width: 32px;
             height: 32px;
             margin-bottom: 20px;
-            stroke: #d3fa53;
+            stroke: #7fa2ff;
             fill: none;
             stroke-width: 1.4;
             opacity: 0.85;
@@ -234,7 +234,7 @@ export default function RotkiPage() {
 
           @media (max-width: 900px) {
             .rk-exec-summary { grid-template-columns: 1fr; }
-            .rk-exec-col { border-right: none; border-bottom: 1px solid rgba(240,242,233,0.08); padding: 40px 32px; }
+            .rk-exec-col { border-right: none; border-bottom: 1px solid rgba(233,217,202,0.08); padding: 40px 32px; }
             .rk-iteration-body { grid-template-columns: 1fr; }
             .rk-iteration-arrow { padding: 8px 40px; justify-content: flex-start; transform: rotate(90deg); transform-origin: left; }
           }
@@ -244,7 +244,7 @@ export default function RotkiPage() {
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.14em;
-            color: rgba(240,242,233,0.4);
+            color: rgba(233,217,202,0.4);
             display: flex;
             align-items: center;
             gap: 10px;
@@ -253,7 +253,7 @@ export default function RotkiPage() {
           .rk-eyebrow::before {
             content: '';
             width: 6px; height: 6px;
-            background: #d3fa53;
+            background: #7fa2ff;
             border-radius: 50%;
             display: inline-block;
           }
@@ -271,17 +271,17 @@ export default function RotkiPage() {
             line-height: 0.95;
             letter-spacing: -0.02em;
             text-transform: uppercase;
-            color: #f0f2e9;
+            color: #e9d9ca;
           }
           .rk-hero-title em {
             font-style: normal;
-            color: #d3fa53;
+            color: #7fa2ff;
             display: block;
           }
           .rk-hero-subtitle {
             font-size: clamp(15px, 1.4vw, 18px);
             line-height: 1.6;
-            color: rgba(240,242,233,0.55);
+            color: rgba(233,217,202,0.55);
             max-width: 420px;
             align-self: end;
           }
@@ -296,12 +296,12 @@ export default function RotkiPage() {
 
           .rk-meta-bar {
             display: flex;
-            border-top: 1px solid rgba(240,242,233,0.1);
+            border-top: 1px solid rgba(233,217,202,0.1);
           }
           .rk-meta-item {
             flex: 1;
             padding: 24px 0;
-            border-right: 1px solid rgba(240,242,233,0.1);
+            border-right: 1px solid rgba(233,217,202,0.1);
           }
           .rk-meta-item:last-child { border-right: none; }
           .rk-meta-label {
@@ -309,34 +309,34 @@ export default function RotkiPage() {
             font-size: 10px;
             text-transform: uppercase;
             letter-spacing: 0.14em;
-            color: rgba(240,242,233,0.35);
+            color: rgba(233,217,202,0.35);
             margin-bottom: 8px;
           }
           .rk-meta-value {
             font-size: 14px;
             font-weight: 500;
-            color: #f0f2e9;
+            color: #e9d9ca;
           }
 
           /* SECTIONS */
           .rk-section {
             padding: 120px 64px;
           }
-          .rk-section--cream { background: #f0f2e9; color: #0a0a0a; }
-          .rk-section--white { background: #ffffff; color: #0a0a0a; }
-          .rk-section--dark  { background: #0a0a0a; color: #f0f2e9; }
-          .rk-section--lime  { background: #d3fa53; color: #0a0a0a; }
+          .rk-section--cream { background: #e9d9ca; color: #1a2438; }
+          .rk-section--white { background: #ffffff; color: #1a2438; }
+          .rk-section--dark  { background: #1a2438; color: #e9d9ca; }
+          .rk-section--lime  { background:#2b4cff; color:#e9d9ca; }
 
           .rk-label {
             font-family: var(--font-geist-mono, 'Geist Mono', monospace);
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.14em;
-            color: #5a7a00;
+            color: #2b4cff;
             margin-bottom: 20px;
           }
-          .rk-section--dark .rk-label { color: #d3fa53; }
-          .rk-section--lime .rk-label { color: #5a7a00; }
+          .rk-section--dark .rk-label { color: #7fa2ff; }
+          .rk-section--lime .rk-label { color: #2b4cff; }
 
           .rk-title {
             font-family: 'Archivo Black', sans-serif;
@@ -349,24 +349,24 @@ export default function RotkiPage() {
           .rk-body {
             font-size: clamp(15px, 1.3vw, 17px);
             line-height: 1.65;
-            color: rgba(10,10,10,0.5);
+            color: rgba(26,36,56,0.5);
             max-width: 640px;
           }
-          .rk-section--dark .rk-body { color: rgba(240,242,233,0.55); }
-          .rk-section--lime .rk-body { color: rgba(10,10,10,0.6); }
+          .rk-section--dark .rk-body { color: rgba(233,217,202,0.55); }
+          .rk-section--lime .rk-body { color: rgba(26,36,56,0.6); }
 
           /* STATS */
           .rk-stats {
             display: grid;
             grid-template-columns: repeat(3,1fr);
-            border: 1px solid rgba(10,10,10,0.1);
+            border: 1px solid rgba(26,36,56,0.1);
             border-radius: 8px;
             overflow: hidden;
             margin: 64px 0;
           }
           .rk-stat {
             padding: 40px 36px;
-            border-right: 1px solid rgba(10,10,10,0.1);
+            border-right: 1px solid rgba(26,36,56,0.1);
           }
           .rk-stat:last-child { border-right: none; }
           .rk-stat-num {
@@ -374,7 +374,7 @@ export default function RotkiPage() {
             font-size: clamp(40px,5vw,72px);
             line-height: 1;
             letter-spacing: -0.03em;
-            color: #0a0a0a;
+            color: #1a2438;
             margin-bottom: 12px;
           }
           .rk-stat-label {
@@ -382,7 +382,7 @@ export default function RotkiPage() {
             font-size: 11px;
             text-transform: uppercase;
             letter-spacing: 0.1em;
-            color: rgba(10,10,10,0.45);
+            color: rgba(26,36,56,0.45);
             line-height: 1.4;
           }
 
@@ -400,15 +400,15 @@ export default function RotkiPage() {
             letter-spacing: 0.1em;
             padding: 10px 18px;
             border-radius: 9999px;
-            border: 1px solid rgba(10,10,10,0.12);
+            border: 1px solid rgba(26,36,56,0.12);
             transition: background 200ms ease, border-color 200ms ease;
             cursor: default;
           }
           .rk-section--dark .rk-pill {
-            border-color: rgba(240,242,233,0.15);
-            color: rgba(240,242,233,0.7);
+            border-color: rgba(233,217,202,0.15);
+            color: rgba(233,217,202,0.7);
           }
-          .rk-pill:hover { background: #d3fa53; border-color: #d3fa53; color: #0a0a0a; }
+          .rk-pill:hover { background:#2b4cff; border-color: #7fa2ff; color:#e9d9ca; }
 
           /* PERSONAS */
           .rk-personas {
@@ -420,7 +420,7 @@ export default function RotkiPage() {
           .rk-persona {
             padding: 40px;
             border-radius: 8px;
-            border: 1px solid rgba(10,10,10,0.1);
+            border: 1px solid rgba(26,36,56,0.1);
             background: rgba(255,255,255,0.5);
             transition: transform 400ms cubic-bezier(0.16,1,0.3,1), box-shadow 400ms cubic-bezier(0.16,1,0.3,1);
           }
@@ -430,8 +430,8 @@ export default function RotkiPage() {
             font-size: 10px;
             text-transform: uppercase;
             letter-spacing: 0.14em;
-            color: #5a7a00;
-            background: rgba(211,250,83,0.2);
+            color: #2b4cff;
+            background: rgba(127,162,255,0.2);
             padding: 6px 12px;
             border-radius: 9999px;
             display: inline-block;
@@ -447,7 +447,7 @@ export default function RotkiPage() {
           .rk-persona-meta {
             font-family: var(--font-geist-mono, 'Geist Mono', monospace);
             font-size: 11px;
-            color: rgba(10,10,10,0.45);
+            color: rgba(26,36,56,0.45);
             margin-bottom: 28px;
           }
           .rk-persona-stitle {
@@ -455,7 +455,7 @@ export default function RotkiPage() {
             font-size: 10px;
             text-transform: uppercase;
             letter-spacing: 0.14em;
-            color: rgba(10,10,10,0.4);
+            color: rgba(26,36,56,0.4);
             margin-bottom: 10px;
             margin-top: 20px;
           }
@@ -470,7 +470,7 @@ export default function RotkiPage() {
             content: '—';
             position: absolute;
             left: 0;
-            color: #5a7a00;
+            color: #2b4cff;
             font-family: var(--font-geist-mono, 'Geist Mono', monospace);
             font-size: 11px;
           }
@@ -479,14 +479,14 @@ export default function RotkiPage() {
           .rk-tension {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
-            border: 1px solid rgba(240,242,233,0.1);
+            border: 1px solid rgba(233,217,202,0.1);
             border-radius: 8px;
             overflow: hidden;
             margin-top: 48px;
           }
           .rk-tension-col {
             padding: 40px 32px;
-            border-right: 1px solid rgba(240,242,233,0.1);
+            border-right: 1px solid rgba(233,217,202,0.1);
           }
           .rk-tension-col:last-child { border-right: none; }
           .rk-tension-col-title {
@@ -508,7 +508,7 @@ export default function RotkiPage() {
           .rk-tension-list li {
             font-size: 13px;
             line-height: 1.5;
-            color: rgba(240,242,233,0.6);
+            color: rgba(233,217,202,0.6);
             padding-left: 16px;
             position: relative;
           }
@@ -516,11 +516,11 @@ export default function RotkiPage() {
             content: '·';
             position: absolute;
             left: 0;
-            color: #d3fa53;
+            color: #7fa2ff;
             font-weight: 700;
           }
           .rk-tension-col--friction .rk-tension-list li::before { color: #ef4444; }
-          .rk-tension-col--friction .rk-tension-list li { color: rgba(240,242,233,0.5); }
+          .rk-tension-col--friction .rk-tension-list li { color: rgba(233,217,202,0.5); }
 
           /* FLOW COMPARE */
           .rk-flow-compare {
@@ -534,12 +534,12 @@ export default function RotkiPage() {
             border-radius: 8px;
           }
           .rk-flow-col--before {
-            background: rgba(240,242,233,0.04);
-            border: 1px solid rgba(240,242,233,0.1);
+            background: rgba(233,217,202,0.04);
+            border: 1px solid rgba(233,217,202,0.1);
           }
           .rk-flow-col--after {
-            background: rgba(211,250,83,0.06);
-            border: 1px solid rgba(211,250,83,0.25);
+            background: rgba(127,162,255,0.06);
+            border: 1px solid rgba(127,162,255,0.25);
           }
           .rk-flow-label {
             font-family: var(--font-geist-mono, 'Geist Mono', monospace);
@@ -551,17 +551,17 @@ export default function RotkiPage() {
             align-items: center;
             gap: 8px;
           }
-          .rk-flow-col--before .rk-flow-label { color: rgba(240,242,233,0.4); }
-          .rk-flow-col--after .rk-flow-label { color: #d3fa53; }
+          .rk-flow-col--before .rk-flow-label { color: rgba(233,217,202,0.4); }
+          .rk-flow-col--after .rk-flow-label { color: #7fa2ff; }
           .rk-flow-steps { display: flex; flex-direction: column; }
           .rk-flow-step {
             display: flex;
             gap: 16px;
             align-items: flex-start;
             padding: 16px 0;
-            border-bottom: 1px solid rgba(240,242,233,0.07);
+            border-bottom: 1px solid rgba(233,217,202,0.07);
           }
-          .rk-flow-col--after .rk-flow-step { border-color: rgba(211,250,83,0.1); }
+          .rk-flow-col--after .rk-flow-step { border-color: rgba(127,162,255,0.1); }
           .rk-flow-step:last-child { border-bottom: none; }
           .rk-flow-num {
             font-family: var(--font-geist-mono, 'Geist Mono', monospace);
@@ -575,18 +575,18 @@ export default function RotkiPage() {
             flex-shrink: 0;
           }
           .rk-flow-col--before .rk-flow-num {
-            color: rgba(240,242,233,0.4);
-            border: 1px solid rgba(240,242,233,0.15);
-            background: rgba(240,242,233,0.03);
+            color: rgba(233,217,202,0.4);
+            border: 1px solid rgba(233,217,202,0.15);
+            background: rgba(233,217,202,0.03);
           }
           .rk-flow-col--after .rk-flow-num {
-            color: #d3fa53;
-            border: 1px solid rgba(211,250,83,0.3);
-            background: rgba(211,250,83,0.06);
+            color: #7fa2ff;
+            border: 1px solid rgba(127,162,255,0.3);
+            background: rgba(127,162,255,0.06);
           }
           .rk-flow-text { font-size: 13px; line-height: 1.5; }
-          .rk-flow-col--before .rk-flow-text { color: rgba(240,242,233,0.6); }
-          .rk-flow-col--after .rk-flow-text { color: rgba(240,242,233,0.8); }
+          .rk-flow-col--before .rk-flow-text { color: rgba(233,217,202,0.6); }
+          .rk-flow-col--after .rk-flow-text { color: rgba(233,217,202,0.8); }
           .rk-flow-outcome {
             margin-top: 24px;
             padding: 14px 18px;
@@ -596,14 +596,14 @@ export default function RotkiPage() {
             letter-spacing: 0.06em;
           }
           .rk-flow-col--before .rk-flow-outcome { background: rgba(239,68,68,0.1); color: rgba(239,68,68,0.8); }
-          .rk-flow-col--after .rk-flow-outcome { background: rgba(211,250,83,0.1); color: #d3fa53; }
+          .rk-flow-col--after .rk-flow-outcome { background: rgba(127,162,255,0.1); color: #7fa2ff; }
 
           /* DECISIONS */
           .rk-decisions { display: flex; flex-direction: column; gap: 2px; margin-top: 48px; }
           .rk-decision {
             padding: 40px;
-            background: rgba(240,242,233,0.03);
-            border: 1px solid rgba(240,242,233,0.08);
+            background: rgba(233,217,202,0.03);
+            border: 1px solid rgba(233,217,202,0.08);
             border-radius: 8px;
             display: grid;
             grid-template-columns: auto 1fr auto;
@@ -611,12 +611,12 @@ export default function RotkiPage() {
             align-items: start;
             transition: background 300ms ease, border-color 300ms ease;
           }
-          .rk-decision:hover { background: rgba(240,242,233,0.06); border-color: rgba(211,250,83,0.2); }
+          .rk-decision:hover { background: rgba(233,217,202,0.06); border-color: rgba(127,162,255,0.2); }
           .rk-decision-num {
             font-family: 'Archivo Black', sans-serif;
             font-size: 48px;
             line-height: 1;
-            color: rgba(240,242,233,0.07);
+            color: rgba(233,217,202,0.07);
             min-width: 64px;
           }
           .rk-problem-label, .rk-approach-label {
@@ -626,15 +626,15 @@ export default function RotkiPage() {
             letter-spacing: 0.14em;
             margin-bottom: 8px;
           }
-          .rk-problem-label { color: rgba(240,242,233,0.3); }
-          .rk-approach-label { color: #d3fa53; margin-top: 20px; }
-          .rk-problem-text { font-size: 14px; line-height: 1.6; color: rgba(240,242,233,0.5); margin-bottom: 0; max-width: 480px; }
-          .rk-approach-text { font-size: 14px; line-height: 1.6; color: rgba(240,242,233,0.75); max-width: 480px; }
+          .rk-problem-label { color: rgba(233,217,202,0.3); }
+          .rk-approach-label { color: #7fa2ff; margin-top: 20px; }
+          .rk-problem-text { font-size: 14px; line-height: 1.6; color: rgba(233,217,202,0.5); margin-bottom: 0; max-width: 480px; }
+          .rk-approach-text { font-size: 14px; line-height: 1.6; color: rgba(233,217,202,0.75); max-width: 480px; }
           .rk-decision-outcome { min-width: 140px; text-align: right; }
           .rk-outcome-item {
             font-family: var(--font-geist-mono, 'Geist Mono', monospace);
             font-size: 11px;
-            color: #d3fa53;
+            color: #7fa2ff;
             margin-bottom: 6px;
             opacity: 0.8;
           }
@@ -644,8 +644,8 @@ export default function RotkiPage() {
             margin-top: 64px;
             padding: 56px;
             border-radius: 8px;
-            background: rgba(211,250,83,0.06);
-            border: 1px solid rgba(211,250,83,0.2);
+            background: rgba(127,162,255,0.06);
+            border: 1px solid rgba(127,162,255,0.2);
             position: relative;
             overflow: hidden;
           }
@@ -656,7 +656,7 @@ export default function RotkiPage() {
             font-family: 'Archivo Black', sans-serif;
             font-size: 120px;
             line-height: 1;
-            color: rgba(211,250,83,0.05);
+            color: rgba(127,162,255,0.05);
             pointer-events: none;
           }
           .rk-controversial-label {
@@ -664,17 +664,17 @@ export default function RotkiPage() {
             font-size: 10px;
             text-transform: uppercase;
             letter-spacing: 0.16em;
-            color: #d3fa53;
+            color: #7fa2ff;
             margin-bottom: 20px;
           }
-          .rk-controversial-text { font-size: clamp(15px,1.4vw,18px); line-height: 1.65; color: rgba(240,242,233,0.7); max-width: 680px; }
+          .rk-controversial-text { font-size: clamp(15px,1.4vw,18px); line-height: 1.65; color: rgba(233,217,202,0.7); max-width: 680px; }
           .rk-controversial-items { margin-top: 28px; display: flex; flex-direction: column; gap: 10px; }
           .rk-controversial-item {
             font-family: var(--font-geist-mono, 'Geist Mono', monospace);
             font-size: 12px;
-            color: #d3fa53;
+            color: #7fa2ff;
             padding: 10px 16px;
-            background: rgba(211,250,83,0.08);
+            background: rgba(127,162,255,0.08);
             border-radius: 6px;
             display: inline-flex;
             align-items: center;
@@ -687,15 +687,15 @@ export default function RotkiPage() {
           .rk-img-wrap img { width: 100%; display: block; border-radius: 4px; }
           .rk-placeholder {
             width: 100%;
-            background: rgba(240,242,233,0.06);
-            border: 1px solid rgba(240,242,233,0.1);
+            background: rgba(233,217,202,0.06);
+            border: 1px solid rgba(233,217,202,0.1);
             border-radius: 4px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 12px;
-            color: rgba(240,242,233,0.2);
+            color: rgba(233,217,202,0.2);
             font-family: var(--font-geist-mono, 'Geist Mono', monospace);
             font-size: 10px;
             text-transform: uppercase;
@@ -704,9 +704,9 @@ export default function RotkiPage() {
           .rk-section--cream .rk-placeholder,
           .rk-section--white .rk-placeholder,
           .rk-section--lime .rk-placeholder {
-            background: rgba(10,10,10,0.04);
-            border-color: rgba(10,10,10,0.08);
-            color: rgba(10,10,10,0.2);
+            background: rgba(26,36,56,0.04);
+            border-color: rgba(26,36,56,0.08);
+            color: rgba(26,36,56,0.2);
           }
           .rk-placeholder svg { width: 28px; height: 28px; stroke: currentColor; fill: none; stroke-width: 1.2; opacity: 0.5; }
           .rk-img-caption {
@@ -722,26 +722,26 @@ export default function RotkiPage() {
           .rk-results-grid {
             display: grid;
             grid-template-columns: repeat(3,1fr);
-            border-top: 1px solid rgba(240,242,233,0.1);
-            border-left: 1px solid rgba(240,242,233,0.1);
+            border-top: 1px solid rgba(233,217,202,0.1);
+            border-left: 1px solid rgba(233,217,202,0.1);
             margin-top: 64px;
           }
           .rk-result {
             padding: 48px 40px;
-            border-right: 1px solid rgba(240,242,233,0.1);
-            border-bottom: 1px solid rgba(240,242,233,0.1);
+            border-right: 1px solid rgba(233,217,202,0.1);
+            border-bottom: 1px solid rgba(233,217,202,0.1);
             transition: background 300ms ease;
           }
-          .rk-result:hover { background: rgba(211,250,83,0.04); }
+          .rk-result:hover { background: rgba(127,162,255,0.04); }
           .rk-result-num {
             font-family: 'Archivo Black', sans-serif;
             font-size: clamp(44px,5vw,72px);
             line-height: 1;
             letter-spacing: -0.03em;
-            color: #d3fa53;
+            color: #7fa2ff;
             margin-bottom: 16px;
           }
-          .rk-result-label { font-size: 14px; line-height: 1.5; color: rgba(240,242,233,0.5); }
+          .rk-result-label { font-size: 14px; line-height: 1.5; color: rgba(233,217,202,0.5); }
 
           /* TAKEAWAY */
           .rk-takeaway-quote {
@@ -750,19 +750,19 @@ export default function RotkiPage() {
             line-height: 1.05;
             letter-spacing: -0.02em;
             text-transform: uppercase;
-            color: #0a0a0a;
+            color: #1a2438;
             margin: 48px 0;
             max-width: 820px;
           }
-          .rk-takeaway-quote em { font-style: normal; color: #5a7a00; }
+          .rk-takeaway-quote em { font-style: normal; color: #2b4cff; }
 
           /* NEXT PROJECT */
           .rk-next {
             display: block;
             padding: 80px 64px;
-            background: #d3fa53;
+            background:#2b4cff;
             text-decoration: none;
-            color: #0a0a0a;
+            color:#e9d9ca;
             position: relative;
             overflow: hidden;
             transition: background 300ms ease;
@@ -869,7 +869,7 @@ export default function RotkiPage() {
             </div>
           </div>
           <div className="rk-exec-col rk-reveal rk-d1">
-            <div className="rk-exec-tag"><span className="rk-exec-dot" style={{ background: '#d3fa53' }} />Approach</div>
+            <div className="rk-exec-tag"><span className="rk-exec-dot" style={{ background: '#7fa2ff' }} />Approach</div>
             <div className="rk-exec-text">Shadowing revealed the real friction was cognitive load at step 3 — not the steps before or after it. Redesigned the flow so the dashboard opens right after that step.</div>
             <div className="rk-exec-kpis">
               <div className="rk-exec-kpi">
@@ -879,7 +879,7 @@ export default function RotkiPage() {
             </div>
           </div>
           <div className="rk-exec-col rk-reveal rk-d2">
-            <div className="rk-exec-tag"><span className="rk-exec-dot" style={{ background: '#d3fa53' }} />Result</div>
+            <div className="rk-exec-tag"><span className="rk-exec-dot" style={{ background: '#7fa2ff' }} />Result</div>
             <div className="rk-exec-text">Drop-off dropped, dashboard activation rose, and support tickets about onboarding fell — without removing any of the product&apos;s privacy guarantees.</div>
             <div className="rk-exec-kpis">
               <div className="rk-exec-kpi">
@@ -1014,7 +1014,7 @@ export default function RotkiPage() {
             <div className="rk-tension-col">
               <svg className="rk-tension-icon" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2" /><path d="M7 11V7a5 5 0 0110 0v4" /></svg>
               <div className="rk-tension-col-title">
-                <span className="rk-tension-dot" style={{ background: 'rgba(240,242,233,0.4)' }} />
+                <span className="rk-tension-dot" style={{ background: 'rgba(233,217,202,0.4)' }} />
                 What the product needed
               </div>
               <ul className="rk-tension-list">
@@ -1027,7 +1027,7 @@ export default function RotkiPage() {
             <div className="rk-tension-col">
               <svg className="rk-tension-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg>
               <div className="rk-tension-col-title">
-                <span className="rk-tension-dot" style={{ background: 'rgba(240,242,233,0.4)' }} />
+                <span className="rk-tension-dot" style={{ background: 'rgba(233,217,202,0.4)' }} />
                 What the user wanted
               </div>
               <ul className="rk-tension-list">
@@ -1083,7 +1083,7 @@ export default function RotkiPage() {
             </div>
             <div className="rk-flow-col rk-flow-col--after">
               <div className="rk-flow-label">
-                <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#d3fa53', display: 'inline-block' }} />
+                <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#7fa2ff', display: 'inline-block' }} />
                 After — Value first
               </div>
               <div className="rk-flow-steps">
@@ -1219,7 +1219,7 @@ export default function RotkiPage() {
             </div>
           </div>
 
-          <p className="rk-reveal" style={{ marginTop: '48px', fontSize: 'clamp(18px,2vw,26px)', fontWeight: 600, color: '#0a0a0a' }}>
+          <p className="rk-reveal" style={{ marginTop: '48px', fontSize: 'clamp(18px,2vw,26px)', fontWeight: 600, color: '#1a2438' }}>
             Good tools don&apos;t compromise privacy. They protect it.
           </p>
         </section>
