@@ -1209,3 +1209,19 @@ html.cursor-on-dark .cursor-circle.is-hover {
 @media (prefers-reduced-motion: reduce) {
   .nav-float__menu, .nav-float__menu a, .nav-float__brand { animation: none; }
 }
+
+/* ══════════════════════════════════════════════════════════
+   MARQUEE · logos con más lectura (COBALT)
+   Los logos eran grises claros → ahora tinta sólida sobre crema.
+   Para quitarlo: borrar este bloque.
+   ══════════════════════════════════════════════════════════ */
+section[aria-label="Brands I've collaborated with"] img {
+  filter: brightness(0) saturate(100%) invert(11%) sepia(20%) saturate(1500%) hue-rotate(190deg);
+  opacity: 0.85 !important;
+}
+section[aria-label="Brands I've collaborated with"] img:hover {
+  opacity: 1 !important;
+}
+section[aria-label="Brands I've collaborated with"] span {
+  color: rgba(26,36,56,0.7) !important;
+}
