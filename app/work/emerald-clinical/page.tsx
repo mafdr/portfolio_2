@@ -294,11 +294,17 @@ export default function EmeraldPage() {
             .em-section--xl .em-sys-row .em-swatches { grid-template-columns:1fr; }
             .em-duo { max-width:none; }
           }
+
+          /* ===== BACK: más "clicable" ===== */
+          .em-back { transition:background 250ms ease,color 250ms ease,border-color 250ms ease,opacity 700ms cubic-bezier(0.16,1,0.3,1),transform 350ms cubic-bezier(0.34,1.56,0.64,1); }
+          .em-back.em-reveal:hover { transform:scale(1.08); }
+          .em-back:hover svg { transform:translateX(-3px) scale(1.3); }
+          .em-back svg { transition:transform 350ms cubic-bezier(0.34,1.56,0.64,1); }
         `}</style>
 
         {/* HERO */}
         <section className="em-hero" data-nav-theme="dark" data-cursor-theme="dark">
-          <Link href="/" className="em-back em-reveal">
+          <Link href="/" className="em-back em-reveal" data-cursor="hover">
             <svg viewBox="0 0 14 14"><path d="M9 2L4 7L9 12" /></svg>
             Back
           </Link>
