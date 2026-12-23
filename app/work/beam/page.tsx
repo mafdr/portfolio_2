@@ -79,32 +79,12 @@ export default function BeamPage() {
     };
   }, []);
 
-  const PlaceholderIcon = () => (
-    <svg viewBox="0 0 24 24" style={{ width: 24, height: 24, stroke: 'currentColor', fill: 'none', strokeWidth: 1.2, opacity: 0.4 }}>
-      <rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="M21 15l-5-5L5 21" />
-    </svg>
-  );
-
-  const Placeholder = ({ ratio, label, dark }: { ratio: string; label: string; dark?: boolean }) => (
-    <div
-      style={{
-        aspectRatio: ratio, padding: 24,
-        background: dark ? 'rgba(240,242,233,0.04)' : 'rgba(10,10,10,0.04)',
-        border: `1px solid ${dark ? 'rgba(240,242,233,0.08)' : 'rgba(10,10,10,0.08)'}`,
-        borderRadius: 4, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 12,
-        color: dark ? 'rgba(240,242,233,0.2)' : 'rgba(10,10,10,0.2)',
-        fontFamily: 'var(--font-geist-mono,monospace)', fontSize: 10, textTransform: 'uppercase', letterSpacing: '0.14em', textAlign: 'center',
-      }}
-    >
-      <PlaceholderIcon />{label}
-    </div>
-  );
-
   return (
     <>
       <NavFloating />
       <main>
         <style>{`
+          @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap');
           .bm-reveal { opacity:0; transform:translateY(28px); transition:opacity 700ms cubic-bezier(0.16,1,0.3,1),transform 700ms cubic-bezier(0.16,1,0.3,1); }
           .bm-reveal.bm-visible { opacity:1; transform:translateY(0); }
           .bm-d1{transition-delay:100ms} .bm-d2{transition-delay:200ms} .bm-d3{transition-delay:300ms} .bm-d4{transition-delay:400ms}
@@ -308,6 +288,42 @@ export default function BeamPage() {
           .bm-back.bm-reveal:hover { transform:scale(1.08); }
           .bm-back:hover svg { transform:translateX(-3px) scale(1.3); }
           .bm-back svg { transition:transform 350ms cubic-bezier(0.34,1.56,0.64,1); }
+
+          /* ===== BEAM · contenido real ===== */
+          .bm-img { width:100%; display:block; border-radius:6px; }
+          .bm-cover--img { aspect-ratio:16/6; border-radius:6px; }
+          .bm-cover--img .bm-img { height:100%; object-fit:cover; border-radius:0; }
+          .bm-body.bm-center { margin-left:auto; margin-right:auto; }
+          .bm-bigquote { max-width:1100px; margin:0 auto; text-align:center; display:flex; flex-direction:column; gap:14px; align-items:center; }
+          .bm-bigquote-light { font-family:var(--font-geist,'Geist',sans-serif); font-weight:300; font-size:clamp(22px,2.8vw,40px); line-height:1.2; color:rgba(240,242,233,0.75); max-width:820px; }
+          .bm-bigquote em { font-style:normal; font-family:'Archivo Black',sans-serif; text-transform:uppercase; font-size:clamp(36px,6.4vw,100px); line-height:0.98; letter-spacing:-0.03em; color:#d3fa53; }
+          .bm-pillars--light .bm-pillar { gap:14px; padding:48px 28px; }
+          .bm-pillar-values { font-family:var(--font-geist-mono,monospace); font-size:11px; text-transform:uppercase; letter-spacing:0.12em; color:#5a7a00; }
+          .bm-pillar-desc { font-size:14px; line-height:1.5; color:rgba(10,10,10,0.55); max-width:240px; }
+          .bm-duo--wide { max-width:1100px; display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:0 auto; }
+          .bm-palette { display:grid; grid-template-columns:repeat(6,1fr); gap:12px; }
+          .bm-chip { border-radius:8px; padding:20px 16px; min-height:220px; display:flex; flex-direction:column; justify-content:flex-end; font-family:var(--font-geist-mono,monospace); font-size:11px; letter-spacing:0.08em; }
+          .bm-chip strong { font-family:'Archivo Black',sans-serif; font-weight:400; font-size:16px; letter-spacing:-0.01em; margin-bottom:4px; }
+          .bm-typerow { display:flex; align-items:center; justify-content:center; gap:40px; margin:72px 0; }
+          .bm-typerow-aa { font-family:'Archivo',sans-serif; font-weight:700; font-size:clamp(90px,12vw,170px); line-height:0.9; letter-spacing:-0.04em; color:#53563B; }
+          .bm-sec-title--md { font-size:clamp(36px,5.6vw,84px); }
+          .bm-img-wrap--mid { max-width:900px; margin-left:auto; margin-right:auto; }
+          .bm-bento { display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:clamp(180px,22vw,320px); gap:16px; }
+          .bm-bento .bm-img { height:100%; object-fit:cover; }
+          .bm-bento-a { grid-column:1 / span 2; grid-row:1 / span 2; }
+          .bm-bento-b { grid-column:3; grid-row:1; }
+          .bm-bento-c { grid-column:3; grid-row:2; }
+          .bm-bento-d { grid-column:1; grid-row:3; }
+          .bm-bento-e { grid-column:2; grid-row:3; }
+          .bm-bento-f { grid-column:3; grid-row:3; }
+          @media (max-width:900px) {
+            .bm-palette { grid-template-columns:repeat(2,1fr); }
+            .bm-duo--wide { grid-template-columns:1fr; }
+            .bm-typerow { flex-direction:column; gap:16px; text-align:center; }
+            .bm-bento { grid-template-columns:1fr 1fr; grid-auto-rows:200px; }
+            .bm-bento-a { grid-column:1 / span 2; grid-row:auto; }
+            .bm-bento-b, .bm-bento-c, .bm-bento-d, .bm-bento-e, .bm-bento-f { grid-column:auto; grid-row:auto; }
+          }
         `}</style>
 
         {/* HERO */}
@@ -317,17 +333,17 @@ export default function BeamPage() {
             Back
           </Link>
           <h1 className="bm-title-main bm-reveal bm-d2">
-            A brand that earns trust,<br /><em>before a word is spoken.</em>
+            Bringing light<br /><em>to complexity.</em>
           </h1>
-          <div className="bm-cover bm-reveal bm-d3">
-            <Placeholder dark ratio="16/6" label="Hero brand mockup.png" />
+          <div className="bm-cover bm-cover--img bm-reveal bm-d3">
+            <img src="/projects/beam/cover.jpg" alt="Beam Strategy Group brandbook cover" className="bm-img" />
           </div>
           <div className="bm-meta-bar">
             {[
               { label: 'Client', value: 'Beam Strategy Group' },
               { label: 'Role', value: 'Senior Designer' },
               { label: 'Scope', value: 'Branding · Identity' },
-              { label: 'Industry', value: 'Healthcare' },
+              { label: 'Industry', value: 'Strategic Advisory' },
             ].map((item, i) => (
               <div className="bm-meta-item bm-reveal" key={item.label} style={{ transitionDelay: `${i * 60}ms` }}>
                 <div className="bm-meta-label">{item.label}</div>
@@ -337,42 +353,33 @@ export default function BeamPage() {
           </div>
         </section>
 
-        {/* FROM -> TO */}
-        <section className="bm-section bm-section--dark bm-fromto" data-nav-theme="dark" data-cursor-theme="dark" style={{ paddingTop: 40 }}>
-          <div className="bm-stats">
-            {[
-              { from: '42%', fromL: "couldn't recall the brand after 24h", to: '+38%', toL: 'brand recall' },
-              { from: '65%', fromL: 'saw visual inconsistency', to: '+73%', toL: 'consistency across channels' },
-              { from: '54%', fromL: 'called it “cold” or “too corporate”', to: '+41%', toL: 'saw it as trustworthy & human' },
-            ].map((r, i) => (
-              <div className="bm-ft-col bm-reveal" key={r.to} style={{ transitionDelay: `${i * 120}ms` }}>
-                <div className="bm-ft-from">
-                  <div className="bm-ft-num">{r.from}</div>
-                  <div className="bm-ft-label">{r.fromL}</div>
-                </div>
-                <div className="bm-ft-arrow">↓</div>
-                <div className="bm-ft-to">
-                  <div className="bm-ft-num bm-count">{r.to}</div>
-                  <div className="bm-ft-label">{r.toL}</div>
-                </div>
-              </div>
-            ))}
+        {/* VISION */}
+        <section className="bm-section bm-section--dark bm-section--xl" data-nav-theme="dark" data-cursor-theme="dark">
+          <div className="bm-label bm-center bm-reveal">Vision</div>
+          <div className="bm-bigquote bm-reveal bm-d1">
+            <span className="bm-bigquote-light">To be the trusted strategic partner for leaders navigating</span>
+            <em>the moments that matter most.</em>
           </div>
+          <p className="bm-body bm-center bm-reveal bm-d2" style={{ margin: '56px auto 0' }}>
+            Beam guides businesses through complex market, policy and cultural moments — illuminating opportunities, fortifying stakeholder trust and accelerating momentum.
+          </p>
         </section>
 
-        {/* STRATEGY */}
+        {/* APPROACH */}
         <section className="bm-section bm-section--cream" data-nav-theme="light">
-          <div className="bm-label bm-center bm-reveal">Strategy</div>
-          <h2 className="bm-sec-title bm-center bm-reveal bm-d1">Three pillars<br />drove every decision.</h2>
+          <div className="bm-label bm-center bm-reveal">The Beam approach</div>
+          <h2 className="bm-sec-title bm-center bm-reveal bm-d1">Light. Structure.<br />Connection.</h2>
           <div className="bm-pillars bm-pillars--light">
             {[
-              { t: 'Trust', icon: (<><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" /><path d="M8.5 12l2.5 2.5L15.5 9.5" /></>) },
-              { t: 'Clarity', icon: (<><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></>) },
-              { t: 'Human', icon: (<><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" /></>) },
+              { t: 'Light', v: 'Clarity · Perspective', d: 'Bringing light to complexity and revealing what matters.', icon: (<><circle cx="12" cy="12" r="4" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1" /></>) },
+              { t: 'Structure', v: 'Courage · Purpose', d: 'The strength, confidence and rigour to act.', icon: (<><path d="M12 3l9 5-9 5-9-5 9-5z" /><path d="M3 13l9 5 9-5" /><path d="M3 17.5l9 5 9-5" /></>) },
+              { t: 'Connection', v: 'Partnership · Adaptability', d: 'Connecting people, expertise and perspectives.', icon: (<><circle cx="5" cy="12" r="2.2" /><circle cx="19" cy="6" r="2.2" /><circle cx="19" cy="18" r="2.2" /><path d="M7 11l10-4M7 13l10 4" /></>) },
             ].map((p, i) => (
               <div className="bm-pillar bm-reveal" key={p.t} style={{ transitionDelay: `${i * 100}ms` }}>
                 <svg className="bm-pillar-icon" viewBox="0 0 24 24">{p.icon}</svg>
                 <div className="bm-pillar-title">{p.t}</div>
+                <div className="bm-pillar-values">{p.v}</div>
+                <p className="bm-pillar-desc">{p.d}</p>
               </div>
             ))}
           </div>
@@ -381,43 +388,78 @@ export default function BeamPage() {
         {/* THE MARK */}
         <section className="bm-section bm-section--dark bm-section--xl" data-nav-theme="dark" data-cursor-theme="dark">
           <div className="bm-label bm-center bm-reveal">The mark</div>
-          <h2 className="bm-sec-title bm-sec-title--xl bm-center bm-reveal bm-d1">An <span style={{ color: '#d3fa53' }}>E</span> that is<br />also a cross.</h2>
-          <div className="bm-duo bm-reveal bm-d2">
-            <Placeholder dark ratio="1/1" label="Logo modular grid.png" />
-            <Placeholder dark ratio="1/1" label="Logo E + cross.png" />
+          <h2 className="bm-sec-title bm-sec-title--xl bm-center bm-reveal bm-d1">A <span style={{ color: '#d3fa53' }}>B</span> cut by<br />a beam of light.</h2>
+          <div className="bm-duo bm-duo--wide bm-reveal bm-d2">
+            <img src="/projects/beam/logo.jpg" alt="Beam logo, positive" className="bm-img" />
+            <img src="/projects/beam/logo-negative.jpg" alt="Beam logo, negative" className="bm-img" />
           </div>
+          <p className="bm-body bm-center bm-reveal bm-d3" style={{ margin: '48px auto 0' }}>
+            Strength and structure in the letterform. Clarity and movement in the cut.
+          </p>
         </section>
 
         {/* SYSTEM */}
         <section className="bm-section bm-section--white bm-section--xl" data-nav-theme="light">
           <div className="bm-label bm-center bm-reveal">Brand identity</div>
           <h2 className="bm-sec-title bm-sec-title--xl bm-center bm-reveal bm-d1">The system</h2>
-          <div className="bm-sys-row bm-reveal bm-d1">
-            <div className="bm-swatches" style={{ marginTop: 0 }}>
-              <div className="bm-swatch" style={{ background: '#0b8f5a', color: '#fff' }}><strong>Emerald</strong>Primary</div>
-              <div className="bm-swatch" style={{ background: '#e8f1f5', color: '#0a0a0a' }}><strong>Cloud</strong>Support</div>
-              <div className="bm-swatch" style={{ background: '#0d1b2a', color: '#fff' }}><strong>Midnight</strong>Support</div>
-            </div>
-            <div className="bm-type">
-              <div className="bm-type-aa">Aa</div>
-              <div>
-                <div className="bm-type-name">Sinter</div>
-                <div className="bm-type-meta">Geometric, humanist sans · 5 weights</div>
+          <div className="bm-palette bm-reveal bm-d1">
+            {[
+              { n: 'Ebony', h: '#53563B', l: false },
+              { n: 'Walnut', h: '#4A2916', l: false },
+              { n: 'Dark Taupe', h: '#2D2A25', l: false },
+              { n: 'Maple', h: '#865830', l: false },
+              { n: 'Sand', h: '#D8C8AC', l: true },
+              { n: 'Linen', h: '#EDE9DF', l: true },
+            ].map((c) => (
+              <div className="bm-chip" key={c.n} style={{ background: c.h, color: c.l ? '#0a0a0a' : '#fff', border: c.n === 'Linen' ? '1px solid rgba(10,10,10,0.1)' : 'none' }}>
+                <strong>{c.n}</strong>{c.h}
               </div>
+            ))}
+          </div>
+          <div className="bm-typerow bm-reveal bm-d2">
+            <div className="bm-typerow-aa">Aa</div>
+            <div className="bm-typerow-info">
+              <div className="bm-type-name" style={{ fontFamily: "'Archivo',sans-serif", fontWeight: 700 }}>Archivo</div>
+              <div className="bm-type-meta">Official font · Headlines</div>
+              <div className="bm-type-meta" style={{ marginTop: 14 }}>Fallback · Verdana for body</div>
             </div>
           </div>
-          <div className="bm-bento bm-reveal bm-d3">
-            <div className="bm-bento-big"><Placeholder ratio="auto" label="Collateral & signage.png" /></div>
-            <Placeholder ratio="4/3" label="Digital & mobile.png" />
-            <Placeholder ratio="4/3" label="Business cards.png" />
+          <div className="bm-img-wrap bm-reveal bm-d3">
+            <img src="/projects/beam/stationery.jpg" alt="Beam stationery and digital applications" className="bm-img" />
+          </div>
+        </section>
+
+        {/* IMAGERY */}
+        <section className="bm-section bm-section--cream bm-section--xl" data-nav-theme="light">
+          <div className="bm-label bm-center bm-reveal">Imagery</div>
+          <h2 className="bm-sec-title bm-sec-title--xl bm-sec-title--md bm-center bm-reveal bm-d1">Human. Thoughtful.<br />Natural. Purposeful.</h2>
+          <div className="bm-img-wrap bm-img-wrap--mid bm-reveal bm-d2" style={{ marginTop: 0 }}>
+            <img src="/projects/beam/imagery.jpg" alt="Beam imagery style" className="bm-img" />
+          </div>
+          <p className="bm-body bm-center bm-reveal bm-d3" style={{ margin: '48px auto 0' }}>
+            Authentic rather than staged. Sophisticated rather than corporate. Intentional rather than decorative.
+          </p>
+        </section>
+
+        {/* APPLICATIONS */}
+        <section className="bm-section bm-section--dark bm-section--xl" data-nav-theme="dark" data-cursor-theme="dark">
+          <div className="bm-label bm-center bm-reveal">Applications</div>
+          <h2 className="bm-sec-title bm-sec-title--xl bm-center bm-reveal bm-d1">One identity,<br />everywhere.</h2>
+          <div className="bm-bento bm-reveal bm-d2">
+            <img src="/projects/beam/app-1.jpg" alt="Beam banner" className="bm-img bm-bento-a" />
+            <img src="/projects/beam/app-2.jpg" alt="Beam relief mark" className="bm-img bm-bento-b" />
+            <img src="/projects/beam/app-3.jpg" alt="Beam signage" className="bm-img bm-bento-c" />
+            <img src="/projects/beam/app-4.jpg" alt="Beam mobile" className="bm-img bm-bento-d" />
+            <img src="/projects/beam/app-5.jpg" alt="Beam laptop" className="bm-img bm-bento-e" />
+            <img src="/projects/beam/app-6.jpg" alt="Beam tumbler" className="bm-img bm-bento-f" />
           </div>
         </section>
 
         {/* TAKEAWAY */}
         <section className="bm-section bm-section--lime" data-nav-theme="lime">
           <div className="bm-quote bm-reveal">
-            <span className="bm-quote-light">Good branding makes people feel</span>
-            <em>safe, confident and understood.</em>
+            <span className="bm-quote-light">Structured yet fluid. Sophisticated yet warm.</span>
+            <em>Confident yet human.</em>
           </div>
         </section>
 
