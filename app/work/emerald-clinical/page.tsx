@@ -211,6 +211,54 @@ export default function EmeraldPage() {
             .em-next { padding:56px 24px; }
             .em-next-arrow { display:none; }
           }
+
+          /* ===== AJUSTES v3 ===== */
+          .em-center { text-align:center; }
+          .em-back { border:1px solid rgba(255,255,255,0.85); border-radius:9999px; padding:10px 20px; color:#fff; transition:background 250ms ease,color 250ms ease,border-color 250ms ease; }
+          .em-back:hover { background:#d3fa53; border-color:#d3fa53; color:#0a0a0a; }
+          .em-title-main { text-align:center; font-size:clamp(44px,7vw,112px); }
+          .em-title-main em { display:block; }
+          .em-cover { margin-bottom:72px; }
+          .em-meta-item { padding:28px 32px; }
+          .em-meta-item:first-child { padding-left:0; }
+          .em-meta-bar { margin-top:8px; }
+
+          .em-fromto .em-stats { display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:none; margin-top:0; }
+          .em-ft-col { display:flex; flex-direction:column; align-items:center; text-align:center; padding:24px 32px; border-right:1px solid rgba(240,242,233,0.1); }
+          .em-ft-col:last-child { border-right:none; }
+          .em-ft-col .em-ft-label { margin-left:auto; margin-right:auto; }
+          .em-ft-num { font-size:clamp(56px,8vw,128px); }
+          .em-ft-arrow { font-size:48px; line-height:1; margin:28px 0; color:#d3fa53; }
+
+          .em-pillars { gap:24px; }
+          .em-pillar { text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px; }
+          .em-pillar-icon { width:56px; height:56px; stroke:#0b8f5a; fill:none; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+          .em-pillar-title { margin:0; }
+
+          .em-section--xl { padding-top:160px; padding-bottom:160px; }
+          .em-sec-title--xl { font-size:clamp(48px,8vw,128px); line-height:0.95; margin-bottom:72px; }
+          .em-section--xl .em-label { font-size:13px; }
+          .em-section--xl .em-swatch { min-height:240px; }
+          .em-section--xl .em-type { justify-content:center; margin:72px 0; }
+          .em-section--xl .em-type-aa { font-size:clamp(120px,18vw,260px); }
+          .em-section--xl .em-type-name { font-size:clamp(32px,4vw,56px); }
+
+          .em-section--lime { text-align:center; padding:140px 64px; }
+          .em-quote { max-width:1100px; margin:0 auto; text-transform:none; display:flex; flex-direction:column; gap:12px; align-items:center; }
+          .em-quote-light { font-family:var(--font-geist,'Geist',sans-serif); font-weight:300; font-size:clamp(22px,2.6vw,38px); letter-spacing:-0.01em; line-height:1.2; }
+          .em-quote em { background:none; color:#0a0a0a; padding:0; font-family:'Archivo Black',sans-serif; font-size:clamp(36px,6vw,92px); text-transform:uppercase; line-height:0.98; letter-spacing:-0.03em; }
+
+          .em-next--emerald { background:#0b8f5a; color:#fff; }
+          .em-next--emerald:hover { background:#09784b; }
+
+          @media (max-width:900px) {
+            .em-meta-item { padding:20px 16px; }
+            .em-fromto .em-stats { grid-template-columns:1fr; }
+            .em-ft-col { border-right:none; border-bottom:1px solid rgba(240,242,233,0.1); padding:40px 0; }
+            .em-ft-arrow { display:block; }
+            .em-section--xl { padding-top:96px; padding-bottom:96px; }
+            .em-section--lime { padding:96px 24px; }
+          }
         `}</style>
 
         {/* HERO */}
@@ -219,7 +267,6 @@ export default function EmeraldPage() {
             <svg viewBox="0 0 14 14"><path d="M9 2L4 7L9 12" /></svg>
             Back
           </Link>
-          <div className="em-eyebrow em-reveal em-d1">Branding · 2025</div>
           <h1 className="em-title-main em-reveal em-d2">
             A brand that earns trust<br /><em>before a word is spoken.</em>
           </h1>
@@ -243,21 +290,18 @@ export default function EmeraldPage() {
 
         {/* FROM -> TO */}
         <section className="em-section em-section--dark em-fromto" data-nav-theme="dark" data-cursor-theme="dark" style={{ paddingTop: 40 }}>
-          <div className="em-ft-head em-reveal">
-            <span>The problem</span><span>The result</span>
-          </div>
           <div className="em-stats">
             {[
               { from: '42%', fromL: "couldn't recall the brand after 24h", to: '+38%', toL: 'brand recall' },
               { from: '65%', fromL: 'saw visual inconsistency', to: '+73%', toL: 'consistency across channels' },
               { from: '54%', fromL: 'called it “cold” or “too corporate”', to: '+41%', toL: 'saw it as trustworthy & human' },
             ].map((r, i) => (
-              <div className="em-ft-row em-reveal" key={r.to} style={{ transitionDelay: `${i * 120}ms` }}>
+              <div className="em-ft-col em-reveal" key={r.to} style={{ transitionDelay: `${i * 120}ms` }}>
                 <div className="em-ft-from">
                   <div className="em-ft-num">{r.from}</div>
                   <div className="em-ft-label">{r.fromL}</div>
                 </div>
-                <div className="em-ft-arrow">→</div>
+                <div className="em-ft-arrow">↓</div>
                 <div className="em-ft-to">
                   <div className="em-ft-num em-count">{r.to}</div>
                   <div className="em-ft-label">{r.toL}</div>
@@ -269,16 +313,16 @@ export default function EmeraldPage() {
 
         {/* STRATEGY */}
         <section className="em-section em-section--cream" data-nav-theme="light">
-          <div className="em-label em-reveal">Strategy</div>
-          <h2 className="em-sec-title em-reveal em-d1">Three pillars<br />drove every decision.</h2>
+          <div className="em-label em-center em-reveal">Strategy</div>
+          <h2 className="em-sec-title em-center em-reveal em-d1">Three pillars<br />drove every decision.</h2>
           <div className="em-pillars em-pillars--light">
             {[
-              { n: '01', t: 'Trust' },
-              { n: '02', t: 'Clarity' },
-              { n: '03', t: 'Human' },
+              { t: 'Trust', icon: (<><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" /><path d="M8.5 12l2.5 2.5L15.5 9.5" /></>) },
+              { t: 'Clarity', icon: (<><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></>) },
+              { t: 'Human', icon: (<><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" /></>) },
             ].map((p, i) => (
-              <div className="em-pillar em-reveal" key={p.n} style={{ transitionDelay: `${i * 100}ms` }}>
-                <div className="em-pillar-num">{p.n}</div>
+              <div className="em-pillar em-reveal" key={p.t} style={{ transitionDelay: `${i * 100}ms` }}>
+                <svg className="em-pillar-icon" viewBox="0 0 24 24">{p.icon}</svg>
                 <div className="em-pillar-title">{p.t}</div>
               </div>
             ))}
@@ -286,17 +330,18 @@ export default function EmeraldPage() {
         </section>
 
         {/* THE MARK */}
-        <section className="em-section em-section--dark" data-nav-theme="dark" data-cursor-theme="dark">
-          <div className="em-label em-reveal">The mark</div>
-          <h2 className="em-sec-title em-reveal em-d1">An <span style={{ color: '#d3fa53' }}>E</span> that is also a cross.</h2>
+        <section className="em-section em-section--dark em-section--xl" data-nav-theme="dark" data-cursor-theme="dark">
+          <div className="em-label em-center em-reveal">The mark</div>
+          <h2 className="em-sec-title em-sec-title--xl em-center em-reveal em-d1">An <span style={{ color: '#d3fa53' }}>E</span> that is<br />also a cross.</h2>
           <div className="em-reveal em-d2">
-            <Placeholder dark ratio="16/7" label="Logo modular grid.png" />
+            <Placeholder dark ratio="16/9" label="Logo modular grid.png" />
           </div>
         </section>
 
         {/* SYSTEM */}
-        <section className="em-section em-section--white" data-nav-theme="light">
-          <div className="em-label em-reveal">The system</div>
+        <section className="em-section em-section--white em-section--xl" data-nav-theme="light">
+          <div className="em-label em-center em-reveal">Brand identity</div>
+          <h2 className="em-sec-title em-sec-title--xl em-center em-reveal em-d1">The system</h2>
           <div className="em-swatches em-reveal em-d1" style={{ marginTop: 0 }}>
             <div className="em-swatch" style={{ background: '#0b8f5a', color: '#fff' }}><strong>Emerald</strong>Primary</div>
             <div className="em-swatch" style={{ background: '#e8f1f5', color: '#0a0a0a' }}><strong>Cloud</strong>Support</div>
@@ -319,11 +364,12 @@ export default function EmeraldPage() {
         {/* TAKEAWAY */}
         <section className="em-section em-section--lime" data-nav-theme="lime">
           <div className="em-quote em-reveal">
-            Good branding makes people feel <em>safe, confident and understood.</em>
+            <span className="em-quote-light">Good branding makes people feel</span>
+            <em>safe, confident and understood.</em>
           </div>
         </section>
 
-        <Link href="/work/beam" className="em-next">
+        <Link href="/work/beam" className="em-next em-next--emerald">
           <div className="em-next-label">Next project</div>
           <div className="em-next-title">Beam</div>
           <div className="em-next-arrow">→</div>
