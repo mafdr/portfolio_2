@@ -17,7 +17,15 @@ export default function EmeraldPage() {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     };
     toTop();
-    const t1 = requestAnimationFrame(toTop);
+    // Durante ~1s forzamos arriba en cada frame, por si el scroll suave o
+    // el router intentan restaurar la posición anterior.
+    let t1 = 0;
+    const until = performance.now() + 1000;
+    const loop = () => {
+      if (window.scrollY > 0) toTop();
+      if (performance.now() < until) t1 = requestAnimationFrame(loop);
+    };
+    t1 = requestAnimationFrame(loop);
     const t2 = window.setTimeout(toTop, 100);
     const t3 = window.setTimeout(toTop, 400);
 
