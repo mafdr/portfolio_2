@@ -1225,3 +1225,13 @@ section[aria-label="Brands I've collaborated with"] img:hover {
 section[aria-label="Brands I've collaborated with"] span {
   color: rgba(26,36,56,0.7) !important;
 }
+
+/* Etiqueta "Brands I've collaborated with": más grande y centrada */
+section[aria-label="Brands I've collaborated with"] > div:first-child {
+  text-align: center;
+}
+section[aria-label="Brands I've collaborated with"] > div:first-child > div {
+  font-size: clamp(13px, 1.2vw, 16px) !important;
+  letter-spacing: 0.16em;
+  color: rgba(26,36,56,0.75) !important;
+}
