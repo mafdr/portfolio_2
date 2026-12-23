@@ -17,7 +17,15 @@ export default function EmeraldPage() {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     };
     toTop();
-    const t1 = requestAnimationFrame(toTop);
+    // Durante ~1s forzamos arriba en cada frame, por si el scroll suave o
+    // el router intentan restaurar la posición anterior.
+    let t1 = 0;
+    const until = performance.now() + 1000;
+    const loop = () => {
+      if (window.scrollY > 0) toTop();
+      if (performance.now() < until) t1 = requestAnimationFrame(loop);
+    };
+    t1 = requestAnimationFrame(loop);
     const t2 = window.setTimeout(toTop, 100);
     const t3 = window.setTimeout(toTop, 400);
 
@@ -65,9 +73,25 @@ export default function EmeraldPage() {
     );
     document.querySelectorAll('.em-stats').forEach((el) => statObserver.observe(el));
 
+    // Botón Back fijo: cambia de color según el fondo que tiene debajo
+    const backEl = document.querySelector('.em-back');
+    const setBackTheme = () => {
+      let theme = 'dark';
+      document.querySelectorAll('[data-nav-theme]').forEach((sec) => {
+        const r = sec.getBoundingClientRect();
+        if (r.top <= 110 && r.bottom > 110) theme = sec.getAttribute('data-nav-theme') || 'dark';
+      });
+      backEl?.classList.toggle('em-back--light', theme !== 'dark');
+    };
+    setBackTheme();
+    window.addEventListener('scroll', setBackTheme, { passive: true });
+    window.addEventListener('resize', setBackTheme);
+
     return () => {
       cancelAnimationFrame(t1); clearTimeout(t2); clearTimeout(t3);
       observer.disconnect(); statObserver.disconnect();
+      window.removeEventListener('scroll', setBackTheme);
+      window.removeEventListener('resize', setBackTheme);
     };
   }, []);
 
@@ -300,6 +324,16 @@ export default function EmeraldPage() {
           .em-back.em-reveal:hover { transform:scale(1.08); }
           .em-back:hover svg { transform:translateX(-3px) scale(1.3); }
           .em-back svg { transition:transform 350ms cubic-bezier(0.34,1.56,0.64,1); }
+
+          /* ===== BACK FIJO (acompaña el scroll) ===== */
+          .em-back { position:fixed; top:92px; left:32px; z-index:85; margin:0; }
+          .em-hero { padding-top:160px; }
+          .em-back.em-back--light { color:#0a0a0a; border-color:rgba(10,10,10,0.7); }
+          .em-back.em-back--light:hover { background:#0a0a0a; border-color:#0a0a0a; color:#fff; }
+          @media (max-width:900px) {
+            .em-back { top:84px; left:16px; }
+            .em-hero { padding-top:150px; }
+          }
         `}</style>
 
         {/* HERO */}
