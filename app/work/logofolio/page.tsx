@@ -5,29 +5,23 @@ import { useEffect } from 'react';
 import { NavFloating } from '@/components/sections/nav-floating';
 import { Footer } from '@/components/sections/footer';
 
-/**
- * Para poner un logo: añade `src: '/projects/logofolio/logo-01.png'` al tile.
- * Sin `src` se muestra el placeholder.
- */
 type Tile = {
-  n: string;
+  name: string;
+  src: string;
   col: string; // grid-column
   row: string; // grid-row
-  tone: 'lime' | 'dark' | 'cream' | 'white';
-  name?: string;
-  src?: string;
 };
 
+// 8 logos en un bento de 4 columnas x 3 filas
 const TILES: Tile[] = [
-  { n: '01', col: '1 / span 2', row: '1 / span 2', tone: 'lime' },
-  { n: '02', col: '3', row: '1', tone: 'dark' },
-  { n: '03', col: '4', row: '1 / span 2', tone: 'white' },
-  { n: '04', col: '3', row: '2', tone: 'cream' },
-  { n: '05', col: '1', row: '3', tone: 'dark' },
-  { n: '06', col: '2 / span 2', row: '3 / span 2', tone: 'white' },
-  { n: '07', col: '4', row: '3', tone: 'lime' },
-  { n: '08', col: '1', row: '4', tone: 'cream' },
-  { n: '09', col: '4', row: '4', tone: 'dark' },
+  { name: 'Peninsula Studio', src: '/projects/logofolio/peninsula.jpg', col: '1 / span 2', row: '1 / span 2' },
+  { name: 'Willo', src: '/projects/logofolio/willo.jpg', col: '3', row: '1' },
+  { name: 'area.lab', src: '/projects/logofolio/area-lab.jpg', col: '4', row: '1' },
+  { name: 'Emerald Clinical Trials', src: '/projects/logofolio/emerald.jpg', col: '3 / span 2', row: '2' },
+  { name: 'Maya', src: '/projects/logofolio/maya.jpg', col: '1', row: '3' },
+  { name: 'Arcture', src: '/projects/logofolio/arcture.jpg', col: '2', row: '3' },
+  { name: 'Wild Wave', src: '/projects/logofolio/wild-wave.jpg', col: '3', row: '3' },
+  { name: 'Kenti', src: '/projects/logofolio/kenti.jpg', col: '4', row: '3' },
 ];
 
 export default function LogofolioPage() {
@@ -152,6 +146,28 @@ export default function LogofolioPage() {
           }
           .lg-back:hover { background:#d3fa53; border-color:#d3fa53; }
           .lg-back.lg-back--light:hover { background:#0a0a0a; border-color:#0a0a0a; }
+
+          /* ===== Logofolio: banner + bento de logos ===== */
+          .lg-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+          .lg-banner { border-radius:6px; overflow:hidden; }
+          .lg-banner img { display:block; width:100%; height:auto; }
+          .lg-hero { padding-bottom:0; }
+          .lg-meta { margin-top:40px; }
+          .lg-section { background:#0a0a0a; color:#f0f2e9; padding:40px 64px 120px; }
+          .lg-bento { grid-auto-rows:clamp(170px,19vw,290px); }
+          .lg-tile { padding:0; background:#efefe7; }
+          .lg-tile img { width:100%; height:100%; max-width:none; max-height:none; object-fit:cover; transform:scale(1.12); transition:transform 900ms cubic-bezier(0.16,1,0.3,1); }
+          .lg-tile:hover { transform:none; }
+          .lg-tile:hover img { transform:scale(1.22); }
+          .lg-tile-name { position:absolute; left:18px; bottom:14px; font-family:var(--font-geist-mono,monospace); font-size:10px; text-transform:uppercase; letter-spacing:0.14em; color:rgba(10,10,10,0.45); opacity:0; transform:translateY(6px); transition:opacity 400ms ease, transform 400ms ease; }
+          .lg-tile:hover .lg-tile-name { opacity:1; transform:none; }
+          @media (max-width:900px) {
+            .lg-section { padding:24px 24px 80px; }
+            .lg-bento { grid-template-columns:repeat(2,1fr); grid-auto-rows:170px; }
+            .lg-tile { grid-column:auto !important; grid-row:auto !important; }
+            .lg-tile:nth-child(1), .lg-tile:nth-child(4) { grid-column:1 / span 2 !important; }
+          }
+          @media (prefers-reduced-motion: reduce) { .lg-tile img { transition:none; } .lg-tile:hover img { transform:scale(1.12); } }
         `}</style>
 
         <section className="lg-hero" data-nav-theme="dark" data-cursor-theme="dark">
@@ -159,15 +175,15 @@ export default function LogofolioPage() {
             <svg viewBox="0 0 14 14"><path d="M9 2L4 7L9 12" /></svg>
             Back
           </Link>
-          <div className="lg-eyebrow lg-reveal lg-d1">Branding · Identity · 2026</div>
-          <h1 className="lg-title lg-reveal lg-d2">
-            Logo<em>folio</em>
-          </h1>
+          <h1 className="lg-sr">Logofolio</h1>
+          <div className="lg-banner lg-reveal lg-d1">
+            <img src="/projects/logofolio/intro.jpg" alt="Logofolio Vol.1 — Manuel Reis, 2026" />
+          </div>
           <div className="lg-meta lg-reveal lg-d3">
             {[
               { label: 'Year', value: '2026' },
               { label: 'Scope', value: 'Branding · Identity' },
-              { label: 'Marks', value: '9 logos' },
+              { label: 'Marks', value: '8 logos' },
             ].map((m) => (
               <div className="lg-meta-item" key={m.label}>
                 <div className="lg-meta-label">{m.label}</div>
@@ -177,24 +193,16 @@ export default function LogofolioPage() {
           </div>
         </section>
 
-        <section className="lg-section" data-nav-theme="light">
+        <section className="lg-section" data-nav-theme="dark" data-cursor-theme="dark">
           <div className="lg-bento">
             {TILES.map((t, i) => (
               <div
-                key={t.n}
-                className={`lg-tile lg-tile--${t.tone} lg-reveal`}
+                key={t.name}
+                className="lg-tile lg-reveal"
                 style={{ gridColumn: t.col, gridRow: t.row, transitionDelay: `${(i % 4) * 80}ms` }}
               >
-                <span className="lg-num">{t.n}</span>
-                {t.src ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={t.src} alt={t.name || `Logo ${t.n}`} />
-                ) : (
-                  <div className="lg-ph">
-                    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" /><circle cx="8.5" cy="8.5" r="1.5" /><path d="M21 15l-5-5L5 21" /></svg>
-                    Logo {t.n}
-                  </div>
-                )}
+                <img src={t.src} alt={`${t.name} logo`} />
+                <span className="lg-tile-name">{t.name}</span>
               </div>
             ))}
           </div>
