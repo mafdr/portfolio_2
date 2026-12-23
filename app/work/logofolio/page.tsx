@@ -71,35 +71,35 @@ export default function LogofolioPage() {
           .lg-reveal.lg-visible { opacity:1; transform:translateY(0); }
           .lg-d1{transition-delay:100ms} .lg-d2{transition-delay:200ms} .lg-d3{transition-delay:300ms}
 
-          .lg-hero { background:#0a0a0a; color:#f0f2e9; padding:120px 64px 72px; }
-          .lg-back { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-geist-mono,monospace); font-size:10px; text-transform:uppercase; letter-spacing:0.14em; text-decoration:none; color:rgba(240,242,233,0.45); margin-bottom:48px; transition:color 250ms ease; }
-          .lg-back:hover { color:#d3fa53; }
+          .lg-hero { background:#1a2438; color:#e9d9ca; padding:120px 64px 72px; }
+          .lg-back { display:inline-flex; align-items:center; gap:8px; font-family:var(--font-geist-mono,monospace); font-size:10px; text-transform:uppercase; letter-spacing:0.14em; text-decoration:none; color:rgba(233,217,202,0.45); margin-bottom:48px; transition:color 250ms ease; }
+          .lg-back:hover { color:#7fa2ff; }
           .lg-back svg { width:12px; height:12px; stroke:currentColor; fill:none; stroke-width:2; transition:transform 250ms ease; }
           .lg-back:hover svg { transform:translateX(-3px); }
-          .lg-eyebrow { font-family:var(--font-geist-mono,monospace); font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:rgba(240,242,233,0.4); display:flex; align-items:center; gap:10px; margin-bottom:32px; }
-          .lg-eyebrow::before { content:''; width:6px; height:6px; background:#d3fa53; border-radius:50%; display:inline-block; }
+          .lg-eyebrow { font-family:var(--font-geist-mono,monospace); font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:rgba(233,217,202,0.4); display:flex; align-items:center; gap:10px; margin-bottom:32px; }
+          .lg-eyebrow::before { content:''; width:6px; height:6px; background:#7fa2ff; border-radius:50%; display:inline-block; }
           .lg-title { font-family:'Archivo Black',sans-serif; font-size:clamp(56px,10vw,160px); line-height:0.9; letter-spacing:-0.03em; text-transform:uppercase; }
-          .lg-title em { font-style:normal; color:#d3fa53; }
-          .lg-meta { display:flex; flex-wrap:wrap; border-top:1px solid rgba(240,242,233,0.1); margin-top:56px; }
+          .lg-title em { font-style:normal; color:#7fa2ff; }
+          .lg-meta { display:flex; flex-wrap:wrap; border-top:1px solid rgba(233,217,202,0.1); margin-top:56px; }
           .lg-meta-item { flex:1; min-width:140px; padding:24px 0; }
-          .lg-meta-label { font-family:var(--font-geist-mono,monospace); font-size:10px; text-transform:uppercase; letter-spacing:0.14em; color:rgba(240,242,233,0.35); margin-bottom:8px; }
+          .lg-meta-label { font-family:var(--font-geist-mono,monospace); font-size:10px; text-transform:uppercase; letter-spacing:0.14em; color:rgba(233,217,202,0.35); margin-bottom:8px; }
           .lg-meta-value { font-size:14px; font-weight:500; }
 
-          .lg-section { background:#f0f2e9; color:#0a0a0a; padding:96px 64px 120px; }
+          .lg-section { background:#e9d9ca; color:#1a2438; padding:96px 64px 120px; }
           .lg-bento { display:grid; grid-template-columns:repeat(4,1fr); grid-auto-rows:clamp(160px,18vw,260px); gap:16px; }
           .lg-tile { position:relative; border-radius:8px; overflow:hidden; display:flex; align-items:center; justify-content:center; padding:32px; transition:transform 500ms cubic-bezier(0.16,1,0.3,1); }
           .lg-tile:hover { transform:scale(0.985); }
-          .lg-tile--lime  { background:#d3fa53; color:rgba(10,10,10,0.35); }
-          .lg-tile--dark  { background:#0a0a0a; color:rgba(240,242,233,0.3); }
-          .lg-tile--cream { background:#e4e7da; color:rgba(10,10,10,0.3); }
-          .lg-tile--white { background:#fff; color:rgba(10,10,10,0.25); }
+          .lg-tile--lime  { background:#7fa2ff; color:rgba(26,36,56,0.35); }
+          .lg-tile--dark  { background:#1a2438; color:rgba(233,217,202,0.3); }
+          .lg-tile--cream { background:#dcc7b2; color:rgba(26,36,56,0.3); }
+          .lg-tile--white { background:#fff; color:rgba(26,36,56,0.25); }
           .lg-tile img { max-width:70%; max-height:70%; object-fit:contain; transition:transform 600ms cubic-bezier(0.16,1,0.3,1); }
           .lg-tile:hover img { transform:scale(1.06); }
           .lg-ph { display:flex; flex-direction:column; align-items:center; gap:10px; font-family:var(--font-geist-mono,monospace); font-size:10px; text-transform:uppercase; letter-spacing:0.14em; }
           .lg-ph svg { width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:1.2; }
           .lg-num { position:absolute; top:16px; left:20px; font-family:var(--font-geist-mono,monospace); font-size:10px; letter-spacing:0.14em; opacity:0.7; }
 
-          .lg-next { display:block; padding:80px 64px; background:#d3fa53; text-decoration:none; color:#0a0a0a; position:relative; overflow:hidden; transition:background 300ms ease; }
+          .lg-next { display:block; padding:80px 64px; background:#2b4cff; text-decoration:none; color:#e9d9ca; position:relative; overflow:hidden; transition:background 300ms ease; }
           .lg-next:hover { background:#c5f040; }
           .lg-next-label { font-family:var(--font-geist-mono,monospace); font-size:11px; text-transform:uppercase; letter-spacing:0.14em; opacity:0.5; margin-bottom:16px; }
           .lg-next-title { font-family:'Archivo Black',sans-serif; font-size:clamp(36px,5vw,72px); text-transform:uppercase; letter-spacing:-0.02em; line-height:0.95; }
@@ -117,15 +117,15 @@ export default function LogofolioPage() {
           }
 
           .lg-back { border:1px solid rgba(255,255,255,0.85); border-radius:9999px; padding:10px 20px; color:#fff; transition:background 250ms ease,color 250ms ease,border-color 250ms ease,opacity 700ms cubic-bezier(0.16,1,0.3,1),transform 350ms cubic-bezier(0.34,1.56,0.64,1); }
-          .lg-back:hover { background:#d3fa53; border-color:#d3fa53; color:#0a0a0a; }
+          .lg-back:hover { background:#2b4cff; border-color:#7fa2ff; color:#e9d9ca; }
           .lg-back.lg-reveal:hover { transform:scale(1.08); }
           .lg-back:hover svg { transform:translateX(-3px) scale(1.3); }
           .lg-back svg { transition:transform 350ms cubic-bezier(0.34,1.56,0.64,1); }
           /* ===== BACK FIJO (acompaña el scroll) ===== */
           .lg-back { position:fixed; top:92px; left:32px; z-index:85; margin:0; }
           .lg-hero { padding-top:160px; }
-          .lg-back.lg-back--light { color:#0a0a0a; border-color:rgba(10,10,10,0.7); }
-          .lg-back.lg-back--light:hover { background:#0a0a0a; border-color:#0a0a0a; color:#fff; }
+          .lg-back.lg-back--light { color:#1a2438; border-color:rgba(26,36,56,0.7); }
+          .lg-back.lg-back--light:hover { background:#1a2438; border-color:#1a2438; color:#fff; }
           @media (max-width:900px) {
             .lg-back { top:84px; left:16px; }
             .lg-hero { padding-top:150px; }
@@ -133,7 +133,7 @@ export default function LogofolioPage() {
 
           /* ===== BACK: efecto vidrio (igual que el menú) ===== */
           .lg-back {
-            background:rgba(240,242,233,0.1);
+            background:rgba(233,217,202,0.1);
             border-color:rgba(255,255,255,0.55);
             -webkit-backdrop-filter:blur(16px) saturate(1.6);
             backdrop-filter:blur(16px) saturate(1.6);
@@ -141,11 +141,11 @@ export default function LogofolioPage() {
           }
           .lg-back.lg-back--light {
             background:rgba(0,0,0,0.07);
-            border-color:rgba(10,10,10,0.35);
+            border-color:rgba(26,36,56,0.35);
             box-shadow:inset 0 1px 0 rgba(255,255,255,0.45), 0 10px 30px -12px rgba(0,0,0,0.3);
           }
-          .lg-back:hover { background:#d3fa53; border-color:#d3fa53; }
-          .lg-back.lg-back--light:hover { background:#0a0a0a; border-color:#0a0a0a; }
+          .lg-back:hover { background:#7fa2ff; border-color:#7fa2ff; }
+          .lg-back.lg-back--light:hover { background:#1a2438; border-color:#1a2438; }
 
           /* ===== Logofolio: banner + bento de logos ===== */
           .lg-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
@@ -153,13 +153,13 @@ export default function LogofolioPage() {
           .lg-banner img { display:block; width:100%; height:auto; }
           .lg-hero { padding-bottom:0; }
           .lg-meta { margin-top:40px; }
-          .lg-section { background:#0a0a0a; color:#f0f2e9; padding:40px 64px 120px; }
+          .lg-section { background:#1a2438; color:#e9d9ca; padding:40px 64px 120px; }
           .lg-bento { grid-auto-rows:clamp(170px,19vw,290px); }
           .lg-tile { padding:0; background:#efefe7; }
           .lg-tile img { width:100%; height:100%; max-width:none; max-height:none; object-fit:cover; transform:scale(1.12); transition:transform 900ms cubic-bezier(0.16,1,0.3,1); }
           .lg-tile:hover { transform:none; }
           .lg-tile:hover img { transform:scale(1.22); }
-          .lg-tile-name { position:absolute; left:18px; bottom:14px; font-family:var(--font-geist-mono,monospace); font-size:10px; text-transform:uppercase; letter-spacing:0.14em; color:rgba(10,10,10,0.45); opacity:0; transform:translateY(6px); transition:opacity 400ms ease, transform 400ms ease; }
+          .lg-tile-name { position:absolute; left:18px; bottom:14px; font-family:var(--font-geist-mono,monospace); font-size:10px; text-transform:uppercase; letter-spacing:0.14em; color:rgba(26,36,56,0.45); opacity:0; transform:translateY(6px); transition:opacity 400ms ease, transform 400ms ease; }
           .lg-tile:hover .lg-tile-name { opacity:1; transform:none; }
           @media (max-width:900px) {
             .lg-section { padding:24px 24px 80px; }
