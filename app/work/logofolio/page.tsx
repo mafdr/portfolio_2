@@ -47,7 +47,25 @@ export default function LogofolioPage() {
     setTimeout(() => {
       document.querySelectorAll('.lg-hero .lg-reveal').forEach((el) => el.classList.add('lg-visible'));
     }, 100);
-    return () => observer.disconnect();
+    // Botón Back fijo: cambia de color según el fondo que tiene debajo
+    const backEl = document.querySelector('.lg-back');
+    const setBackTheme = () => {
+      let theme = 'dark';
+      document.querySelectorAll('[data-nav-theme]').forEach((sec) => {
+        const r = sec.getBoundingClientRect();
+        if (r.top <= 110 && r.bottom > 110) theme = sec.getAttribute('data-nav-theme') || 'dark';
+      });
+      backEl?.classList.toggle('lg-back--light', theme !== 'dark');
+    };
+    setBackTheme();
+    window.addEventListener('scroll', setBackTheme, { passive: true });
+    window.addEventListener('resize', setBackTheme);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', setBackTheme);
+      window.removeEventListener('resize', setBackTheme);
+    };
   }, []);
 
   return (
@@ -103,10 +121,41 @@ export default function LogofolioPage() {
             .lg-next { padding:56px 24px; }
             .lg-next-arrow { display:none; }
           }
+
+          .lg-back { border:1px solid rgba(255,255,255,0.85); border-radius:9999px; padding:10px 20px; color:#fff; transition:background 250ms ease,color 250ms ease,border-color 250ms ease,opacity 700ms cubic-bezier(0.16,1,0.3,1),transform 350ms cubic-bezier(0.34,1.56,0.64,1); }
+          .lg-back:hover { background:#d3fa53; border-color:#d3fa53; color:#0a0a0a; }
+          .lg-back.lg-reveal:hover { transform:scale(1.08); }
+          .lg-back:hover svg { transform:translateX(-3px) scale(1.3); }
+          .lg-back svg { transition:transform 350ms cubic-bezier(0.34,1.56,0.64,1); }
+          /* ===== BACK FIJO (acompaña el scroll) ===== */
+          .lg-back { position:fixed; top:92px; left:32px; z-index:85; margin:0; }
+          .lg-hero { padding-top:160px; }
+          .lg-back.lg-back--light { color:#0a0a0a; border-color:rgba(10,10,10,0.7); }
+          .lg-back.lg-back--light:hover { background:#0a0a0a; border-color:#0a0a0a; color:#fff; }
+          @media (max-width:900px) {
+            .lg-back { top:84px; left:16px; }
+            .lg-hero { padding-top:150px; }
+          }
+
+          /* ===== BACK: efecto vidrio (igual que el menú) ===== */
+          .lg-back {
+            background:rgba(240,242,233,0.1);
+            border-color:rgba(255,255,255,0.55);
+            -webkit-backdrop-filter:blur(16px) saturate(1.6);
+            backdrop-filter:blur(16px) saturate(1.6);
+            box-shadow:inset 0 1px 0 rgba(255,255,255,0.35), 0 10px 30px -12px rgba(0,0,0,0.35);
+          }
+          .lg-back.lg-back--light {
+            background:rgba(0,0,0,0.07);
+            border-color:rgba(10,10,10,0.35);
+            box-shadow:inset 0 1px 0 rgba(255,255,255,0.45), 0 10px 30px -12px rgba(0,0,0,0.3);
+          }
+          .lg-back:hover { background:#d3fa53; border-color:#d3fa53; }
+          .lg-back.lg-back--light:hover { background:#0a0a0a; border-color:#0a0a0a; }
         `}</style>
 
         <section className="lg-hero" data-nav-theme="dark" data-cursor-theme="dark">
-          <Link href="/" className="lg-back lg-reveal">
+          <Link href="/" className="lg-back lg-reveal" data-cursor="hover">
             <svg viewBox="0 0 14 14"><path d="M9 2L4 7L9 12" /></svg>
             Back
           </Link>
