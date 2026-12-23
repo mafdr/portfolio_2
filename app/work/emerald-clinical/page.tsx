@@ -7,6 +7,20 @@ import { Footer } from '@/components/sections/footer';
 
 export default function EmeraldPage() {
   useEffect(() => {
+    // Siempre empezar arriba del todo (el scroll de la home se heredaba)
+    try { history.scrollRestoration = 'manual'; } catch {}
+    const toTop = () => {
+      try {
+        const l = (window as unknown as { lenis?: { scrollTo: (n: number, o?: object) => void } }).lenis;
+        l?.scrollTo(0, { immediate: true, force: true });
+      } catch {}
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    };
+    toTop();
+    const t1 = requestAnimationFrame(toTop);
+    const t2 = window.setTimeout(toTop, 100);
+    const t3 = window.setTimeout(toTop, 400);
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -51,7 +65,10 @@ export default function EmeraldPage() {
     );
     document.querySelectorAll('.em-stats').forEach((el) => statObserver.observe(el));
 
-    return () => { observer.disconnect(); statObserver.disconnect(); };
+    return () => {
+      cancelAnimationFrame(t1); clearTimeout(t2); clearTimeout(t3);
+      observer.disconnect(); statObserver.disconnect();
+    };
   }, []);
 
   const PlaceholderIcon = () => (
@@ -259,6 +276,24 @@ export default function EmeraldPage() {
             .em-section--xl { padding-top:96px; padding-bottom:96px; }
             .em-section--lime { padding:96px 24px; }
           }
+
+          /* ===== AJUSTES v4 ===== */
+          .em-title-main { font-size:clamp(34px,5vw,78px); }
+          .em-duo { display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:560px; margin:0 auto; }
+          .em-sys-row { display:grid; grid-template-columns:1fr auto; gap:48px; align-items:center; }
+          .em-section--xl .em-swatch { min-height:180px; }
+          .em-section--xl .em-sys-row .em-swatches { grid-template-columns:repeat(3,1fr); }
+          .em-section--xl .em-type { margin:0; justify-content:flex-start; gap:20px; }
+          .em-section--xl .em-type-aa { font-size:clamp(64px,7vw,104px); }
+          .em-section--xl .em-type-name { font-size:clamp(20px,2vw,28px); }
+          .em-section--xl .em-type-meta { max-width:150px; line-height:1.4; }
+          .em-next--cream { background:#f0f2e9; color:#0a0a0a; }
+          .em-next--cream:hover { background:#e4e7da; }
+          @media (max-width:900px) {
+            .em-sys-row { grid-template-columns:1fr; gap:32px; }
+            .em-section--xl .em-sys-row .em-swatches { grid-template-columns:1fr; }
+            .em-duo { max-width:none; }
+          }
         `}</style>
 
         {/* HERO */}
@@ -268,7 +303,7 @@ export default function EmeraldPage() {
             Back
           </Link>
           <h1 className="em-title-main em-reveal em-d2">
-            A brand that earns trust<br /><em>before a word is spoken.</em>
+            A brand that earns trust,<br /><em>before a word is spoken.</em>
           </h1>
           <div className="em-cover em-reveal em-d3">
             <Placeholder dark ratio="16/6" label="Hero brand mockup.png" />
@@ -333,8 +368,9 @@ export default function EmeraldPage() {
         <section className="em-section em-section--dark em-section--xl" data-nav-theme="dark" data-cursor-theme="dark">
           <div className="em-label em-center em-reveal">The mark</div>
           <h2 className="em-sec-title em-sec-title--xl em-center em-reveal em-d1">An <span style={{ color: '#d3fa53' }}>E</span> that is<br />also a cross.</h2>
-          <div className="em-reveal em-d2">
-            <Placeholder dark ratio="16/9" label="Logo modular grid.png" />
+          <div className="em-duo em-reveal em-d2">
+            <Placeholder dark ratio="1/1" label="Logo modular grid.png" />
+            <Placeholder dark ratio="1/1" label="Logo E + cross.png" />
           </div>
         </section>
 
@@ -342,16 +378,18 @@ export default function EmeraldPage() {
         <section className="em-section em-section--white em-section--xl" data-nav-theme="light">
           <div className="em-label em-center em-reveal">Brand identity</div>
           <h2 className="em-sec-title em-sec-title--xl em-center em-reveal em-d1">The system</h2>
-          <div className="em-swatches em-reveal em-d1" style={{ marginTop: 0 }}>
-            <div className="em-swatch" style={{ background: '#0b8f5a', color: '#fff' }}><strong>Emerald</strong>Primary</div>
-            <div className="em-swatch" style={{ background: '#e8f1f5', color: '#0a0a0a' }}><strong>Cloud</strong>Support</div>
-            <div className="em-swatch" style={{ background: '#0d1b2a', color: '#fff' }}><strong>Midnight</strong>Support</div>
-          </div>
-          <div className="em-type em-reveal em-d2">
-            <div className="em-type-aa">Aa</div>
-            <div>
-              <div className="em-type-name">Sinter</div>
-              <div className="em-type-meta">Geometric, humanist sans · 5 weights</div>
+          <div className="em-sys-row em-reveal em-d1">
+            <div className="em-swatches" style={{ marginTop: 0 }}>
+              <div className="em-swatch" style={{ background: '#0b8f5a', color: '#fff' }}><strong>Emerald</strong>Primary</div>
+              <div className="em-swatch" style={{ background: '#e8f1f5', color: '#0a0a0a' }}><strong>Cloud</strong>Support</div>
+              <div className="em-swatch" style={{ background: '#0d1b2a', color: '#fff' }}><strong>Midnight</strong>Support</div>
+            </div>
+            <div className="em-type">
+              <div className="em-type-aa">Aa</div>
+              <div>
+                <div className="em-type-name">Sinter</div>
+                <div className="em-type-meta">Geometric, humanist sans · 5 weights</div>
+              </div>
             </div>
           </div>
           <div className="em-bento em-reveal em-d3">
@@ -369,7 +407,7 @@ export default function EmeraldPage() {
           </div>
         </section>
 
-        <Link href="/work/beam" className="em-next em-next--emerald">
+        <Link href="/work/beam" className="em-next em-next--cream">
           <div className="em-next-label">Next project</div>
           <div className="em-next-title">Beam</div>
           <div className="em-next-arrow">→</div>
