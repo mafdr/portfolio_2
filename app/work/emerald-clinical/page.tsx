@@ -334,6 +334,22 @@ export default function EmeraldPage() {
             .em-back { top:84px; left:16px; }
             .em-hero { padding-top:150px; }
           }
+
+          /* ===== BACK: efecto vidrio (igual que el menú) ===== */
+          .em-back {
+            background:rgba(240,242,233,0.1);
+            border-color:rgba(255,255,255,0.55);
+            -webkit-backdrop-filter:blur(16px) saturate(1.6);
+            backdrop-filter:blur(16px) saturate(1.6);
+            box-shadow:inset 0 1px 0 rgba(255,255,255,0.35), 0 10px 30px -12px rgba(0,0,0,0.35);
+          }
+          .em-back.em-back--light {
+            background:rgba(0,0,0,0.07);
+            border-color:rgba(10,10,10,0.35);
+            box-shadow:inset 0 1px 0 rgba(255,255,255,0.45), 0 10px 30px -12px rgba(0,0,0,0.3);
+          }
+          .em-back:hover { background:#d3fa53; border-color:#d3fa53; }
+          .em-back.em-back--light:hover { background:#0a0a0a; border-color:#0a0a0a; }
         `}</style>
 
         {/* HERO */}
