@@ -101,7 +101,11 @@ export default function EmeraldPage() {
     </svg>
   );
 
-  const Placeholder = ({ ratio, label, dark }: { ratio: string; label: string; dark?: boolean }) => (
+  const Placeholder = ({ ratio, label, dark, src }: { ratio: string; label: string; dark?: boolean; src?: string }) => src ? (
+    <div className="em-img" style={{ aspectRatio: ratio, borderRadius: 4, overflow: 'hidden' }}>
+      <img src={src} alt={label.replace(/\.\w+$/, '')} style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover' }} />
+    </div>
+  ) : (
     <div
       style={{
         aspectRatio: ratio, padding: 24,
@@ -377,7 +381,7 @@ export default function EmeraldPage() {
             A brand that earns trust,<br /><em>before a word is spoken.</em>
           </h1>
           <div className="em-cover em-reveal em-d3">
-            <Placeholder dark ratio="16/6" label="Hero brand mockup.png" />
+            <Placeholder dark ratio="16/6" label="Hero brand mockup" src="/projects/emerald/hero.jpg" />
           </div>
           <div className="em-meta-bar">
             {[
@@ -470,8 +474,8 @@ export default function EmeraldPage() {
             The final mark uses a modular grid that subtly forms both an “E” and a cross, referencing Emerald while signalling healthcare, care and clinical trust.
           </p>
           <div className="em-duo em-reveal em-d2">
-            <Placeholder dark ratio="1/1" label="Logo modular grid.png" />
-            <Placeholder dark ratio="1/1" label="Logo E + cross.png" />
+            <Placeholder dark ratio="1/1" label="Logo modular grid" src="/projects/emerald/mark-1.jpg" />
+            <Placeholder dark ratio="1/1" label="Logo E and cross" src="/projects/emerald/mark-2.jpg" />
           </div>
         </section>
 
@@ -496,9 +500,9 @@ export default function EmeraldPage() {
             </div>
           </div>
           <div className="em-bento em-reveal em-d3">
-            <div className="em-bento-big"><Placeholder ratio="auto" label="Collateral & signage.png" /></div>
-            <Placeholder ratio="4/3" label="Digital & mobile.png" />
-            <Placeholder ratio="4/3" label="Business cards.png" />
+            <div className="em-bento-big"><Placeholder ratio="auto" label="Collateral and signage" src="/projects/emerald/collateral.jpg" /></div>
+            <Placeholder ratio="4/3" label="Digital and mobile" src="/projects/emerald/digital.jpg" />
+            <Placeholder ratio="4/3" label="Business cards" src="/projects/emerald/cards.jpg" />
           </div>
         </section>
 
