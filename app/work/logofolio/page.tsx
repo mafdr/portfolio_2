@@ -100,7 +100,7 @@ export default function LogofolioPage() {
           .lg-num { position:absolute; top:16px; left:20px; font-family:var(--font-geist-mono,monospace); font-size:10px; letter-spacing:0.14em; opacity:0.7; }
 
           .lg-next { display:block; padding:80px 64px; background:#2b4cff; text-decoration:none; color:#e9d9ca; position:relative; overflow:hidden; transition:background 300ms ease; }
-          .lg-next:hover { background:#c5f040; }
+          .lg-next:hover { background:#1f3be0; }
           .lg-next-label { font-family:var(--font-geist-mono,monospace); font-size:11px; text-transform:uppercase; letter-spacing:0.14em; opacity:0.5; margin-bottom:16px; }
           .lg-next-title { font-family:'Archivo Black',sans-serif; font-size:clamp(36px,5vw,72px); text-transform:uppercase; letter-spacing:-0.02em; line-height:0.95; }
           .lg-next-arrow { position:absolute; right:64px; top:50%; transform:translateY(-50%); font-family:'Archivo Black',sans-serif; font-size:80px; transition:transform 400ms cubic-bezier(0.16,1,0.3,1); }
@@ -197,9 +197,9 @@ export default function LogofolioPage() {
           </div>
         </section>
 
-        <Link href="/work/humanly" className="lg-next">
+        <Link href="/work/decks" className="lg-next">
           <div className="lg-next-label">Next project</div>
-          <div className="lg-next-title">Humanly</div>
+          <div className="lg-next-title">Decks</div>
           <div className="lg-next-arrow">→</div>
         </Link>
       </main>
