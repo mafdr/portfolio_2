@@ -4,7 +4,8 @@ import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 
-type LenisWindow = Window & { lenis?: Lenis };
+type LenisWindow = { lenis?: Lenis };
+const lw = () => window as unknown as LenisWindow;
 
 export function LenisProvider({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
@@ -23,7 +24,7 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
     lenisRef.current = lenis;
     // Lo exponemos para que otras partes (template, páginas) puedan
     // resetear su posición interna al cambiar de página.
-    (window as LenisWindow).lenis = lenis;
+    lw().lenis = lenis;
 
     let rafId = 0;
     function raf(time: number) {
@@ -36,7 +37,7 @@ export function LenisProvider({ children }: { children: React.ReactNode }) {
       cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;
-      delete (window as LenisWindow).lenis;
+      delete lw().lenis;
     };
   }, []);
 
