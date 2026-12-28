@@ -19,15 +19,7 @@ export default function BeamPage() {
     toTop();
     // Durante ~1s forzamos arriba en cada frame, por si el scroll suave o
     // el router intentan restaurar la posición anterior.
-    let t1 = 0;
-    const until = performance.now() + 1000;
-    const loop = () => {
-      if (window.scrollY > 0) toTop();
-      if (performance.now() < until) t1 = requestAnimationFrame(loop);
-    };
-    t1 = requestAnimationFrame(loop);
-    const t2 = window.setTimeout(toTop, 100);
-    const t3 = window.setTimeout(toTop, 400);
+    const t2 = window.setTimeout(toTop, 60);
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -88,7 +80,7 @@ export default function BeamPage() {
     window.addEventListener('resize', setBackTheme);
 
     return () => {
-      cancelAnimationFrame(t1); clearTimeout(t2); clearTimeout(t3);
+      clearTimeout(t2);
       observer.disconnect(); statObserver.disconnect();
       window.removeEventListener('scroll', setBackTheme);
       window.removeEventListener('resize', setBackTheme);
@@ -186,7 +178,7 @@ export default function BeamPage() {
           .bm-quote em { font-style:normal; background:#1a2438; color:#7fa2ff; padding:0 10px; }
 
           .bm-next { display:block; padding:80px 64px; background:#2b4cff; text-decoration:none; color:#e9d9ca; position:relative; overflow:hidden; transition:background 300ms ease; }
-          .bm-next:hover { background:#c5f040; }
+          .bm-next:hover { background:#1f3be0; }
           .bm-next-label { font-family:var(--font-geist-mono,monospace); font-size:11px; text-transform:uppercase; letter-spacing:0.14em; opacity:0.5; margin-bottom:16px; }
           .bm-next-title { font-family:'Archivo Black',sans-serif; font-size:clamp(36px,5vw,72px); text-transform:uppercase; letter-spacing:-0.02em; line-height:0.95; }
           .bm-next-arrow { position:absolute; right:64px; top:50%; transform:translateY(-50%); font-family:'Archivo Black',sans-serif; font-size:80px; transition:transform 400ms cubic-bezier(0.16,1,0.3,1); }
