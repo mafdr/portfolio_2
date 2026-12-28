@@ -472,7 +472,7 @@ export default function BeamPage() {
             </div>
           </div>
           <div className="bm-img-wrap bm-reveal bm-d3">
-            <div className="bm-frame"><img src="/projects/beam/stationery.jpg" alt="Beam stationery and digital applications" className="bm-img" /></div>
+            <div className="bm-frame"><img src="/projects/beam/stationery.jpeg" alt="Beam stationery and digital applications" className="bm-img" /></div>
           </div>
         </section>
 
