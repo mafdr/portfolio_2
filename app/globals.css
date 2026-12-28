@@ -678,7 +678,7 @@ html.cursor-on-dark .cursor-circle.is-hover {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   column-gap: 20px;
-  row-gap: 56px;
+  row-gap: 36px;
   width: 100%;
   align-items: start;
 }
@@ -707,7 +707,7 @@ html.cursor-on-dark .cursor-circle.is-hover {
 .work-card__media {
   position: relative;
   width: 100%;
-  height: clamp(320px, 31vw, 480px);
+  height: clamp(250px, 24vw, 360px);
   overflow: hidden;
   background: var(--color-neutral-200);
 }
@@ -783,7 +783,7 @@ html.cursor-on-dark .cursor-circle.is-hover {
 
 @media (max-width: 900px) {
   .works-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .work-card__media { height: 380px; }
+  .work-card__media { height: 300px; }
 }
 @media (max-width: 560px) {
   .works-row { grid-template-columns: 1fr; }
@@ -1230,3 +1230,13 @@ section[aria-label="Brands I've collaborated with"] > div:first-child > div {
   letter-spacing: 0.16em;
   color: rgba(26,36,56,0.75) !important;
 }
+
+/* Selected Work: menos espacio vertical (sobrescribe el padding de Tailwind) */
+#work {
+  padding-top: clamp(64px, 7vw, 104px) !important;
+  padding-bottom: clamp(64px, 7vw, 104px) !important;
+}
+#work > h2 {
+  margin-bottom: clamp(32px, 4vw, 56px) !important;
+}
+.work-card__label { margin-bottom: 10px; }
