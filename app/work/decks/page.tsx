@@ -49,12 +49,21 @@ const DECKS: Deck[] = [
     ],
   },
   {
-    client: 'Client name',
-    purpose: 'Training & internal comms',
-    year: '2025',
+    client: 'Nestlé',
+    purpose: '',
+    year: '2026',
     tone: 'light',
-    cover: { label: 'Cover' },
-    slides: [{ label: 'Slide 02' }, { label: 'Slide 03' }, { label: 'Slide 04' }, { label: 'Slide 05' }],
+    cover: { label: 'Cover', src: '/projects/decks/nestle/Slide1.PNG' },
+    slides: [
+      { label: 'Slide 02', src: '/projects/decks/nestle/Slide2.PNG' },
+      { label: 'Slide 03', src: '/projects/decks/nestle/Slide3.PNG' },
+      { label: 'Slide 04', src: '/projects/decks/nestle/Slide4.PNG' },
+      { label: 'Slide 05', src: '/projects/decks/nestle/Slide5.PNG' },
+      { label: 'Slide 06', src: '/projects/decks/nestle/Slide6.PNG' },
+      { label: 'Slide 07', src: '/projects/decks/nestle/Slide7.PNG' },
+      { label: 'Slide 08', src: '/projects/decks/nestle/Slide8.PNG' },
+      { label: 'Slide 09', src: '/projects/decks/nestle/Slide9.PNG' },
+    ],
   },
 ];
 
