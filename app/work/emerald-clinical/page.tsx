@@ -206,7 +206,7 @@ export default function EmeraldPage() {
           .em-quote em { font-style:normal; background:#1a2438; color:#7fa2ff; padding:0 10px; }
 
           .em-next { display:block; padding:80px 64px; background:#2b4cff; text-decoration:none; color:#e9d9ca; position:relative; overflow:hidden; transition:background 300ms ease; }
-          .em-next:hover { background:#c5f040; }
+          .em-next:hover { background:#1f3be0; }
           .em-next-label { font-family:var(--font-geist-mono,monospace); font-size:11px; text-transform:uppercase; letter-spacing:0.14em; opacity:0.5; margin-bottom:16px; }
           .em-next-title { font-family:'Archivo Black',sans-serif; font-size:clamp(36px,5vw,72px); text-transform:uppercase; letter-spacing:-0.02em; line-height:0.95; }
           .em-next-arrow { position:absolute; right:64px; top:50%; transform:translateY(-50%); font-family:'Archivo Black',sans-serif; font-size:80px; transition:transform 400ms cubic-bezier(0.16,1,0.3,1); }
@@ -306,7 +306,7 @@ export default function EmeraldPage() {
           .em-duo { display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:560px; margin:0 auto; }
           .em-sys-row { display:grid; grid-template-columns:1fr auto; gap:48px; align-items:center; }
           .em-section--xl .em-swatch { min-height:180px; }
-          .em-section--xl .em-sys-row .em-swatches { grid-template-columns:repeat(3,1fr); }
+          .em-section--xl .em-sys-row .em-swatches { grid-template-columns:repeat(5,1fr); }
           .em-section--xl .em-type { margin:0; justify-content:flex-start; gap:20px; }
           .em-section--xl .em-type-aa { font-size:clamp(64px,7vw,104px); }
           .em-section--xl .em-type-name { font-size:clamp(20px,2vw,28px); }
@@ -350,6 +350,11 @@ export default function EmeraldPage() {
           }
           .em-back:hover { background:#7fa2ff; border-color:#7fa2ff; }
           .em-back.em-back--light:hover { background:#1a2438; border-color:#1a2438; }
+        
+          .em-pillar-desc { font-size:14px; line-height:1.55; opacity:0.7; margin-top:10px; max-width:220px; margin-left:auto; margin-right:auto; }
+          .em-lead { max-width:620px; margin:28px auto 0; text-align:center; font-size:clamp(15px,1.4vw,18px); line-height:1.6; opacity:0.65; }
+          .em-section--xl .em-swatch { font-size:10px; }
+          .em-section--xl .em-swatch strong { font-size:16px; }
         `}</style>
 
         {/* HERO */}
@@ -367,9 +372,9 @@ export default function EmeraldPage() {
           <div className="em-meta-bar">
             {[
               { label: 'Client', value: 'Emerald Clinical' },
+              { label: 'Year', value: '2025' },
               { label: 'Role', value: 'Senior Designer' },
               { label: 'Scope', value: 'Branding' },
-              { label: 'Industry', value: 'Healthcare' },
             ].map((item, i) => (
               <div className="em-meta-item em-reveal" key={item.label} style={{ transitionDelay: `${i * 60}ms` }}>
                 <div className="em-meta-label">{item.label}</div>
@@ -383,9 +388,9 @@ export default function EmeraldPage() {
         <section className="em-section em-section--dark em-fromto" data-nav-theme="dark" data-cursor-theme="dark" style={{ paddingTop: 40 }}>
           <div className="em-stats">
             {[
-              { from: '42%', fromL: "couldn't recall the brand after 24h", to: '+38%', toL: 'brand recall' },
-              { from: '65%', fromL: 'saw visual inconsistency', to: '+73%', toL: 'consistency across channels' },
-              { from: '54%', fromL: 'called it “cold” or “too corporate”', to: '+41%', toL: 'saw it as trustworthy & human' },
+              { from: '42%', fromL: 'Couldn’t recall the brand after 24h', to: '+38%', toL: 'Brand recall · measured 24h after exposure' },
+              { from: '65%', fromL: 'Visual inconsistency across assets', to: '+73%', toL: 'Brand consistency across digital and print' },
+              { from: '54%', fromL: 'Described the brand as “cold” or “too corporate”', to: '+41%', toL: 'Positive perception shift towards “trustworthy” and “human”' },
             ].map((r, i) => (
               <div className="em-ft-col em-reveal" key={r.to} style={{ transitionDelay: `${i * 120}ms` }}>
                 <div className="em-ft-from">
@@ -408,13 +413,14 @@ export default function EmeraldPage() {
           <h2 className="em-sec-title em-center em-reveal em-d1">Three pillars<br />drove every decision.</h2>
           <div className="em-pillars em-pillars--light">
             {[
-              { t: 'Trust', icon: (<><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" /><path d="M8.5 12l2.5 2.5L15.5 9.5" /></>) },
-              { t: 'Clarity', icon: (<><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></>) },
-              { t: 'Human', icon: (<><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" /></>) },
+              { t: 'Trust', d: 'Clear hierarchy and professional tone.', icon: (<><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z" /><path d="M8.5 12l2.5 2.5L15.5 9.5" /></>) },
+              { t: 'Clarity', d: 'Simplified visuals and strong contrast.', icon: (<><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" /><circle cx="12" cy="12" r="3" /></>) },
+              { t: 'Human Approach', d: 'Warmth, empathy and real people.', icon: (<><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z" /></>) },
             ].map((p, i) => (
               <div className="em-pillar em-reveal" key={p.t} style={{ transitionDelay: `${i * 100}ms` }}>
                 <svg className="em-pillar-icon" viewBox="0 0 24 24">{p.icon}</svg>
                 <div className="em-pillar-title">{p.t}</div>
+                <p className="em-pillar-desc">{p.d}</p>
               </div>
             ))}
           </div>
@@ -424,6 +430,9 @@ export default function EmeraldPage() {
         <section className="em-section em-section--dark em-section--xl" data-nav-theme="dark" data-cursor-theme="dark">
           <div className="em-label em-center em-reveal">The mark</div>
           <h2 className="em-sec-title em-sec-title--xl em-center em-reveal em-d1">An <span style={{ color: '#7fa2ff' }}>E</span> that is<br />also a cross.</h2>
+          <p className="em-lead em-reveal em-d2">
+            The final mark uses a modular grid that subtly forms both an “E” and a cross, referencing Emerald while signalling healthcare, care and clinical trust.
+          </p>
           <div className="em-duo em-reveal em-d2">
             <Placeholder dark ratio="1/1" label="Logo modular grid.png" />
             <Placeholder dark ratio="1/1" label="Logo E + cross.png" />
@@ -436,15 +445,17 @@ export default function EmeraldPage() {
           <h2 className="em-sec-title em-sec-title--xl em-center em-reveal em-d1">The system</h2>
           <div className="em-sys-row em-reveal em-d1">
             <div className="em-swatches" style={{ marginTop: 0 }}>
-              <div className="em-swatch" style={{ background: '#0b8f5a', color: '#fff' }}><strong>Emerald</strong>Primary</div>
-              <div className="em-swatch" style={{ background: '#e8f1f5', color: '#1a2438' }}><strong>Cloud</strong>Support</div>
-              <div className="em-swatch" style={{ background: '#0d1b2a', color: '#fff' }}><strong>Midnight</strong>Support</div>
+              <div className="em-swatch" style={{ background: '#34D399', color: '#1a2438' }}><strong>Emerald 400</strong>#34D399</div>
+              <div className="em-swatch" style={{ background: '#859669', color: '#1a2438' }}><strong>Emerald 600</strong>#859669</div>
+              <div className="em-swatch" style={{ background: '#065F46', color: '#fff' }}><strong>Emerald 800</strong>#065F46</div>
+              <div className="em-swatch" style={{ background: '#E5E5E5', color: '#1a2438' }}><strong>Cloud</strong>#E5E5E5</div>
+              <div className="em-swatch" style={{ background: '#050505', color: '#fff' }}><strong>Midnight</strong>#050505</div>
             </div>
             <div className="em-type">
               <div className="em-type-aa">Aa</div>
               <div>
                 <div className="em-type-name">Sinter</div>
-                <div className="em-type-meta">Geometric, humanist sans · 5 weights</div>
+                <div className="em-type-meta">Geometric, clean, humanist · Light 300 to Bold 700</div>
               </div>
             </div>
           </div>
