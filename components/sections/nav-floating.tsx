@@ -51,8 +51,9 @@ export function NavFloating() {
       for (const z of zones) {
         const rect = z.getBoundingClientRect();
         if (rect.top <= probe && rect.bottom > probe) {
+          // La última sección que coincide es la que está visualmente encima
+          // (el Hero queda "pegado" detrás y siempre coincidiría primero).
           current = (z.dataset.navTheme as Theme) || 'lime';
-          break;
         }
       }
       setTheme(current);
