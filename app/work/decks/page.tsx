@@ -7,7 +7,7 @@ import { Footer } from '@/components/sections/footer';
 
 /**
  * DECKS · placeholder
- * Para cambiar un placeholder por una slide real, agrega  src: '/projects/decks/archivo.png'
+ * Para cambiar un placeholder por una slide real, agrega  src: '/projects/decks/archivo.jpg'
  * en la slide correspondiente. Sin "src" se ve el placeholder.
  */
 type Slide = { label: string; src?: string };
@@ -152,13 +152,12 @@ export default function DecksPage() {
           .dk-deck--light .dk-deck-num { color:#2b4cff; opacity:1; }
           .dk-deck--dark .dk-deck-num { color:#7fa2ff; opacity:1; }
 
-          .dk-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-          .dk-slide { position:relative; aspect-ratio:16/9; border-radius:6px; overflow:hidden; transition:transform 500ms cubic-bezier(0.16,1,0.3,1), box-shadow 500ms ease, opacity 700ms cubic-bezier(0.16,1,0.3,1); }
-          .dk-slide--big { grid-column:1 / span 2; }
-          .dk-slide img { display:block; width:100%; height:100%; object-fit:cover; transition:transform 900ms cubic-bezier(0.16,1,0.3,1); }
-          .dk-slide:hover img { transform:scale(1.04); }
-          .dk-grid:hover .dk-slide:not(:hover) { opacity:0.55; }
-          .dk-slide.dk-visible:hover { transform:translateY(-4px); box-shadow:0 24px 48px -20px rgba(26,36,56,0.45); }
+          .dk-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:1100px; margin:0 auto; }
+          .dk-slide { position:relative; aspect-ratio:16/9; border-radius:6px; overflow:hidden; transition:filter 400ms ease, opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1); }
+          .dk-slide--big { grid-column:1 / span 2; width:60%; justify-self:center; margin-bottom:12px; }
+          .dk-slide img { display:block; width:100%; height:100%; object-fit:cover; }
+          /* Hover: la slide activa mantiene el color, el resto pasa a blanco y negro */
+          .dk-grid:hover .dk-slide:not(:hover) { filter:grayscale(1); }
 
           .dk-ph { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
           .dk-deck--light .dk-ph { background:#dcc7b2; color:rgba(26,36,56,0.45); border:1px dashed rgba(26,36,56,0.25); border-radius:6px; }
@@ -189,12 +188,12 @@ export default function DecksPage() {
             .dk-deck-head { flex-direction:column; align-items:flex-start; }
             .dk-deck-purpose { text-align:left; }
             .dk-grid { grid-template-columns:1fr; }
-            .dk-slide--big { grid-column:auto; }
+            .dk-slide--big { grid-column:auto; width:100%; }
             .dk-next { padding:56px 24px; }
             .dk-next-arrow { display:none; }
             .dk-back { top:84px; left:16px; }
           }
-          @media (prefers-reduced-motion: reduce) { .dk-slide img, .dk-slide { transition:none; } }
+          @media (prefers-reduced-motion: reduce) { .dk-slide { transition:none; } }
         `}</style>
 
         <section className="dk-hero" data-nav-theme="dark" data-cursor-theme="dark">
