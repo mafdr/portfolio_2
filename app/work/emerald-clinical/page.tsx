@@ -19,15 +19,7 @@ export default function EmeraldPage() {
     toTop();
     // Durante ~1s forzamos arriba en cada frame, por si el scroll suave o
     // el router intentan restaurar la posición anterior.
-    let t1 = 0;
-    const until = performance.now() + 1000;
-    const loop = () => {
-      if (window.scrollY > 0) toTop();
-      if (performance.now() < until) t1 = requestAnimationFrame(loop);
-    };
-    t1 = requestAnimationFrame(loop);
-    const t2 = window.setTimeout(toTop, 100);
-    const t3 = window.setTimeout(toTop, 400);
+    const t2 = window.setTimeout(toTop, 60);
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -88,7 +80,7 @@ export default function EmeraldPage() {
     window.addEventListener('resize', setBackTheme);
 
     return () => {
-      cancelAnimationFrame(t1); clearTimeout(t2); clearTimeout(t3);
+      clearTimeout(t2);
       observer.disconnect(); statObserver.disconnect();
       window.removeEventListener('scroll', setBackTheme);
       window.removeEventListener('resize', setBackTheme);
@@ -163,7 +155,7 @@ export default function EmeraldPage() {
           .em-section--dark  { background:#1a2438; color:#e9d9ca; }
           .em-section--lime  { background:#2b4cff; color:#e9d9ca; }
           .em-section--white { background:#fff; color:#1a2438; }
-          .em-label { font-family:var(--font-geist-mono,monospace); font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:#2b4cff; margin-bottom:20px; }
+          .em-label { font-family:var(--font-geist-mono,monospace); font-size:16px; text-transform:uppercase; letter-spacing:0.14em; color:#2b4cff; margin-bottom:20px; }
           .em-section--dark .em-label { color:#7fa2ff; }
           .em-sec-title { font-family:'Archivo Black',sans-serif; font-size:clamp(32px,4vw,60px); line-height:1.0; letter-spacing:-0.02em; text-transform:uppercase; margin-bottom:48px; }
           .em-body { font-size:clamp(15px,1.3vw,17px); line-height:1.65; color:rgba(26,36,56,0.5); max-width:640px; }
@@ -228,10 +220,10 @@ export default function EmeraldPage() {
           .em-ft-label { font-size:14px; margin-top:10px; color:rgba(233,217,202,0.5); max-width:260px; }
           .em-ft-to .em-ft-label { color:rgba(233,217,202,0.85); }
           .em-ft-arrow { font-family:'Archivo Black',sans-serif; font-size:40px; color:rgba(233,217,202,0.3); text-align:center; }
-          .em-pillars--light .em-pillar { border-color:rgba(26,36,56,0.12); padding:48px 32px; }
-          .em-pillars--light .em-pillar:hover { border-color:#0b8f5a; }
+          .em-pillars--light .em-pillar { border-color:rgba(26,36,56,0.12); padding:28px 24px; }
+          .em-pillars--light .em-pillar:hover { border-color:#2b4cff; }
           .em-pillars--light .em-pillar-num { color:rgba(26,36,56,0.12); }
-          .em-pillars--light .em-pillar-title { color:#1a2438; font-size:clamp(28px,3.4vw,48px); margin:0; }
+          .em-pillars--light .em-pillar-title { color:#1a2438; font-size:clamp(20px,2.2vw,30px); margin:0; }
           .em-type { display:flex; align-items:center; gap:32px; margin-top:48px; }
           .em-type-aa { font-family:'Archivo Black',sans-serif; font-size:clamp(80px,12vw,180px); line-height:0.9; letter-spacing:-0.04em; color:#0b8f5a; }
           .em-type-name { font-family:'Archivo Black',sans-serif; font-size:32px; text-transform:uppercase; }
@@ -275,14 +267,14 @@ export default function EmeraldPage() {
           .em-ft-num { font-size:clamp(56px,8vw,128px); }
           .em-ft-arrow { font-size:48px; line-height:1; margin:28px 0; color:#7fa2ff; }
 
-          .em-pillars { gap:24px; }
-          .em-pillar { text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px; }
-          .em-pillar-icon { width:56px; height:56px; stroke:#0b8f5a; fill:none; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
+          .em-pillars { gap:20px; margin-top:36px; }
+          .em-pillar { text-align:center; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:14px; }
+          .em-pillar-icon { width:40px; height:40px; stroke:#2b4cff; fill:none; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; }
           .em-pillar-title { margin:0; }
 
           .em-section--xl { padding-top:160px; padding-bottom:160px; }
           .em-sec-title--xl { font-size:clamp(48px,8vw,128px); line-height:0.95; margin-bottom:72px; }
-          .em-section--xl .em-label { font-size:13px; }
+          .em-section--xl .em-label { font-size:18px; }
           .em-section--xl .em-swatch { min-height:240px; }
           .em-section--xl .em-type { justify-content:center; margin:72px 0; }
           .em-section--xl .em-type-aa { font-size:clamp(120px,18vw,260px); }
@@ -355,7 +347,7 @@ export default function EmeraldPage() {
           .em-back:hover { background:#7fa2ff; border-color:#7fa2ff; }
           .em-back.em-back--light:hover { background:#1a2438; border-color:#1a2438; }
         
-          .em-pillar-desc { font-size:14px; line-height:1.55; opacity:0.7; margin-top:10px; max-width:220px; margin-left:auto; margin-right:auto; }
+          .em-pillar-desc { font-size:14px; line-height:1.55; opacity:0.7; margin-top:0; max-width:220px; margin-left:auto; margin-right:auto; }
           .em-lead { max-width:620px; margin:28px auto 0; text-align:center; font-size:clamp(15px,1.4vw,18px); line-height:1.6; opacity:0.65; }
           .em-section--xl .em-swatch { font-size:10px; }
           .em-section--xl .em-swatch strong { font-size:16px; }
@@ -365,6 +357,8 @@ export default function EmeraldPage() {
           .em-cmp-frame { border-radius:8px; overflow:hidden; background:#e9d9ca; }
           .em-cmp-frame img { display:block; width:100%; height:auto; transition:transform 900ms cubic-bezier(0.16,1,0.3,1); }
           .em-cmp-item:hover .em-cmp-frame img { transform:scale(1.03); }
+          .em-cmp-item figcaption { text-align:center; }
+          .em-cmp-item p { margin-left:auto !important; margin-right:auto !important; }
           .em-cmp-title { font-family:var(--font-geist-mono,monospace); font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:#2b4cff; margin:20px 0 10px; }
           .em-cmp-item p { font-size:15px; line-height:1.6; opacity:0.7; max-width:460px; margin:0; }
           @media (max-width:900px) { .em-cmp { grid-template-columns:1fr; } }
