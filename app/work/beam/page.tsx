@@ -383,7 +383,7 @@ export default function BeamPage() {
             Bringing light<br /><em>to complexity.</em>
           </h1>
           <div className="bm-cover bm-cover--img bm-reveal bm-d3">
-            <img src="/projects/beam/cover.jpg" alt="Beam Strategy Group brandbook cover" className="bm-img" />
+            <img src="/projects/beam/cover.jpeg" alt="Beam Strategy Group brandbook cover" className="bm-img" />
           </div>
           <div className="bm-meta-bar">
             {[
