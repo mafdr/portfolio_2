@@ -145,7 +145,7 @@ export default function DecksPage() {
           .dk-deck { padding:120px 64px; }
           .dk-deck--light { background:#e9d9ca; color:#1a2438; }
           .dk-deck--dark { background:#1f2c4a; color:#e9d9ca; }
-          .dk-deck-head { display:flex; justify-content:space-between; align-items:flex-end; gap:32px; margin-bottom:40px; }
+          .dk-deck-head { max-width:1100px; margin:0 auto 32px; }
           .dk-deck-num { font-family:var(--font-geist-mono,monospace); font-size:11px; text-transform:uppercase; letter-spacing:0.14em; opacity:0.5; margin-bottom:12px; }
           .dk-deck-client { font-family:'Archivo Black',sans-serif; font-size:clamp(32px,4.4vw,68px); line-height:0.95; letter-spacing:-0.02em; text-transform:uppercase; }
           .dk-deck-purpose { font-size:15px; opacity:0.65; text-align:right; max-width:260px; line-height:1.5; }
@@ -154,7 +154,7 @@ export default function DecksPage() {
 
           .dk-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:1100px; margin:0 auto; }
           .dk-slide { position:relative; aspect-ratio:16/9; border-radius:6px; overflow:hidden; transition:filter 400ms ease, opacity 700ms cubic-bezier(0.16,1,0.3,1), transform 700ms cubic-bezier(0.16,1,0.3,1); }
-          .dk-slide--big { grid-column:1 / span 2; width:60%; justify-self:center; margin-bottom:12px; }
+          .dk-slide--big { grid-column:1 / span 2; }
           .dk-slide img { display:block; width:100%; height:100%; object-fit:cover; }
           /* Hover: la slide activa mantiene el color, el resto pasa a blanco y negro */
           .dk-grid:hover .dk-slide:not(:hover) { filter:grayscale(1); }
@@ -185,10 +185,8 @@ export default function DecksPage() {
           @media (max-width:900px) {
             .dk-hero { padding:150px 24px 64px; }
             .dk-deck { padding:72px 24px; }
-            .dk-deck-head { flex-direction:column; align-items:flex-start; }
-            .dk-deck-purpose { text-align:left; }
             .dk-grid { grid-template-columns:1fr; }
-            .dk-slide--big { grid-column:auto; width:100%; }
+            .dk-slide--big { grid-column:auto; }
             .dk-next { padding:56px 24px; }
             .dk-next-arrow { display:none; }
             .dk-back { top:84px; left:16px; }
@@ -221,11 +219,7 @@ export default function DecksPage() {
             data-cursor-theme={d.tone === 'light' ? 'light' : 'dark'}
           >
             <div className="dk-deck-head dk-reveal">
-              <div>
-                <div className="dk-deck-num">{String(i + 1).padStart(2, '0')} · {d.year}</div>
-                <div className="dk-deck-client">{d.client}</div>
-              </div>
-              <div className="dk-deck-purpose">{d.purpose}</div>
+              <div className="dk-deck-client">{d.client}</div>
             </div>
             <div className="dk-grid">
               <SlideBox s={d.cover} big />
