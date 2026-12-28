@@ -7,7 +7,7 @@ import { Footer } from '@/components/sections/footer';
 
 /**
  * DECKS · placeholder
- * Para cambiar un placeholder por una slide real, agrega  src: '/projects/decks/archivo.jpg'
+ * Para cambiar un placeholder por una slide real, agrega  src: '/projects/decks/archivo.png'
  * en la slide correspondiente. Sin "src" se ve el placeholder.
  */
 type Slide = { label: string; src?: string };
@@ -15,12 +15,21 @@ type Deck = { client: string; purpose: string; year: string; tone: 'light' | 'da
 
 const DECKS: Deck[] = [
   {
-    client: 'Client name',
-    purpose: 'Investor pitch deck',
+    client: 'Maggi',
+    purpose: 'Corporate presentation',
     year: '2026',
     tone: 'light',
-    cover: { label: 'Cover' },
-    slides: [{ label: 'Slide 02' }, { label: 'Slide 03' }, { label: 'Slide 04' }, { label: 'Slide 05' }],
+    cover: { label: 'Cover', src: '/projects/decks/maggi-01.png' },
+    slides: [
+      { label: 'Slide 02', src: '/projects/decks/maggi-02.png' },
+      { label: 'Slide 03', src: '/projects/decks/maggi-03.png' },
+      { label: 'Slide 04', src: '/projects/decks/maggi-04.png' },
+      { label: 'Slide 05', src: '/projects/decks/maggi-05.png' },
+      { label: 'Slide 06', src: '/projects/decks/maggi-06.png' },
+      { label: 'Slide 07', src: '/projects/decks/maggi-07.png' },
+      { label: 'Slide 08', src: '/projects/decks/maggi-08.png' },
+      { label: 'Slide 09', src: '/projects/decks/maggi-09.png' },
+    ],
   },
   {
     client: 'Client name',
