@@ -47,6 +47,16 @@ export const projects: Project[] = [
     cover: '/projects/logofolio.jpeg',
   },
   {
+    slug: 'decks',
+    title: 'Decks',
+    client: 'Decks',
+    type: 'Presentation Design',
+    year: '2026',
+    description:
+      'Pitch, corporate and training presentations designed for companies.',
+    cover: '/projects/decks.jpeg',
+  },
+  {
     slug: 'humanly',
     title: 'Humanly',
     client: 'Internal HR SaaS',
