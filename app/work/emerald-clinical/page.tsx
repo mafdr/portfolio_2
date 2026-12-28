@@ -355,6 +355,16 @@ export default function EmeraldPage() {
           .em-lead { max-width:620px; margin:28px auto 0; text-align:center; font-size:clamp(15px,1.4vw,18px); line-height:1.6; opacity:0.65; }
           .em-section--xl .em-swatch { font-size:10px; }
           .em-section--xl .em-swatch strong { font-size:16px; }
+        
+          .em-cmp { display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:1100px; margin:56px auto 0; }
+          .em-cmp-item { margin:0; }
+          .em-cmp-frame { border-radius:8px; overflow:hidden; background:#e9d9ca; }
+          .em-cmp-frame img { display:block; width:100%; height:auto; transition:transform 900ms cubic-bezier(0.16,1,0.3,1); }
+          .em-cmp-item:hover .em-cmp-frame img { transform:scale(1.03); }
+          .em-cmp-title { font-family:var(--font-geist-mono,monospace); font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:#2b4cff; margin:20px 0 10px; }
+          .em-cmp-item p { font-size:15px; line-height:1.6; opacity:0.7; max-width:460px; margin:0; }
+          @media (max-width:900px) { .em-cmp { grid-template-columns:1fr; } }
+          @media (prefers-reduced-motion: reduce) { .em-cmp-frame img { transition:none; } }
         `}</style>
 
         {/* HERO */}
@@ -423,6 +433,32 @@ export default function EmeraldPage() {
                 <p className="em-pillar-desc">{p.d}</p>
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* PREVIOUS LOGO + EARLY TESTING */}
+        <section className="em-section em-section--white" data-nav-theme="light">
+          <div className="em-label em-center em-reveal">Concept development</div>
+          <h2 className="em-sec-title em-center em-reveal em-d1">Where it started.</h2>
+          <div className="em-cmp">
+            <figure className="em-cmp-item em-reveal">
+              <div className="em-cmp-frame">
+                <img src="/projects/emerald/08%20Concept_1.png" alt="Previous Emerald Clinical logo" />
+              </div>
+              <figcaption>
+                <div className="em-cmp-title">Previous logo</div>
+                <p>The previous logo lacked recognisability and felt cold and outdated, which raised concerns for the client.</p>
+              </figcaption>
+            </figure>
+            <figure className="em-cmp-item em-reveal em-d1">
+              <div className="em-cmp-frame">
+                <img src="/projects/emerald/08%20Concept_2.png" alt="Early logo and name testing" />
+              </div>
+              <figcaption>
+                <div className="em-cmp-title">Early logo and name testing</div>
+                <p>During early exploration, the brand tested different names, visual languages and colour directions. Instead of committing to a final look too early, the logo development focused on structure and meaning.</p>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
