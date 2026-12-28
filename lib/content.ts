@@ -21,7 +21,7 @@ export const projects: Project[] = [
     title: 'Emerald Clinical',
     client: 'Clinical practice',
     type: 'Branding · Identity',
-    year: '2024',
+    year: '2025',
     description:
       'Identity system for a clinical practice — visual language built around trust, precision and a calm green palette.',
     cover: '/projects/emerald.jpg',
