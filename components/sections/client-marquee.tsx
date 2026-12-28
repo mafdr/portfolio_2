@@ -16,6 +16,7 @@ export function ClientMarquee() {
   return (
     <section
       aria-label="Brands I've collaborated with"
+      data-nav-theme="light"
       className="border-y border-border-subtle py-10 md:py-14 bg-bg-surface overflow-hidden"
     >
       {/* Etiqueta */}
