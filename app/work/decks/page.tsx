@@ -94,15 +94,7 @@ export default function DecksPage() {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
     };
     toTop();
-    let t1 = 0;
-    const until = performance.now() + 1000;
-    const loop = () => {
-      if (window.scrollY > 0) toTop();
-      if (performance.now() < until) t1 = requestAnimationFrame(loop);
-    };
-    t1 = requestAnimationFrame(loop);
-    const t2 = window.setTimeout(toTop, 100);
-    const t3 = window.setTimeout(toTop, 400);
+    const t2 = window.setTimeout(toTop, 60);
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -134,7 +126,7 @@ export default function DecksPage() {
     window.addEventListener('resize', setBackTheme);
 
     return () => {
-      cancelAnimationFrame(t1); clearTimeout(t2); clearTimeout(t3);
+      clearTimeout(t2);
       observer.disconnect();
       window.removeEventListener('scroll', setBackTheme);
       window.removeEventListener('resize', setBackTheme);
